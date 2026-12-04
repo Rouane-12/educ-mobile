@@ -193,7 +193,7 @@ export function PassScreen() {
   const [paying, setPaying] = useState(null);
   const load = useCallback(() => billingApi.status().then(setSt).catch(() => setSt(false)), []);
   useFocusEffect(useCallback(() => { load(); }, [load]));
-  // Retour dans l'application après le paiement (page Kkiapay ouverte dans le navigateur) : on revérifie.
+  // Retour dans l'application après le paiement (page FedaPay ouverte dans le navigateur) : on revérifie.
   useEffect(() => {
     const sub = AppState.addEventListener("change", (s) => {
       if (s === "active" && paying) {
@@ -236,7 +236,7 @@ export function PassScreen() {
           }} />
         </Card>
       ))}
-      <T size={12} muted center>Le paiement s'ouvre dans ton navigateur (Kkiapay : MTN, Moov, Celtiis, carte). Reviens ensuite dans l'application : ton Pass s'active tout seul.</T>
+      <T size={12} muted center>Le paiement s'ouvre dans ton navigateur (FedaPay : MTN, Moov, Celtiis, carte). Reviens ensuite dans l'application : ton Pass s'active tout seul.</T>
     </Screen>
   );
 }

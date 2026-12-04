@@ -7,7 +7,7 @@ Même design (palette orange / nuit chaude, thème sombre et clair), mêmes page
 - **Historique EduIA** partagé avec le site (un élève connecté retrouve ses conversations partout).
 - **Quiz Épreuve IA** avec chrono fiable et espace de rédaction structuré pour les dissertations.
 - **Classes** (devoirs, correction après la date limite, note du prof), **fiches et cartes de révision**,
-  **questions aux profs**, **examen blanc national**, **planning**, **Pass EduIA** (paiement Kkiapay dans le navigateur),
+  **questions aux profs**, **examen blanc national**, **planning**, **Pass EduIA** (paiement FedaPay dans le navigateur),
   **import d'épreuve / photo d'exercice** dans EduIA, **mode économie de données** et lecture hors ligne des derniers écrans vus.
 
 ## Structure
