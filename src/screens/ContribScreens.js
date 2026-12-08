@@ -1,4 +1,3 @@
-// Fonctions du site ajoutées à l'application : ajouter une épreuve, rechercher, publier un audio (prof).
 import { pick, types } from "@react-native-documents/picker";
 import { AlertTriangle, BookOpen, CheckCircle2, FilePlus2, FileText, GraduationCap, Mic, Search, Trash2, Upload } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
@@ -11,9 +10,6 @@ import { useApp } from "../context/AppContext";
 import { alpha, radius } from "../theme";
 import { ExamCard } from "./ExamsScreen";
 
-/* ------------------------------------------------------------------ */
-/* Ajouter une épreuve                                                 */
-/* ------------------------------------------------------------------ */
 
 const INITIAL = { exam_type: "BAC", serie: "", matiere: "", annee: "", session: "Normale", difficulte: "moyen", titre: "", duree_minutes: "", coefficient: "", fichier: null };
 
@@ -26,7 +22,6 @@ export function AjouterScreen({ navigation, route }) {
   const set = (patch) => setF((s) => ({ ...s, ...patch }));
   const matieres = matieresFor(f.exam_type, f.exam_type === "BAC" ? f.serie || null : null);
 
-  // Anti-doublon : on vérifie si cette épreuve existe déjà.
   useEffect(() => {
     setExisting(null);
     if (!f.matiere || !f.annee || !f.session) return undefined;
@@ -49,7 +44,6 @@ export function AjouterScreen({ navigation, route }) {
       if (d.size && d.size > 25 * 1024 * 1024) return toast.error("25 Mo maximum");
       set({ fichier: { uri: d.uri, name: d.name ?? "epreuve.pdf", type: "application/pdf" } });
     } catch {
-      /* annulé */
     }
     return undefined;
   };
@@ -194,9 +188,6 @@ export function AjouterScreen({ navigation, route }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Rechercher                                                          */
-/* ------------------------------------------------------------------ */
 
 export function RechercheScreen({ navigation }) {
   const [all, setAll] = useState(null);
@@ -239,9 +230,6 @@ export function RechercheScreen({ navigation }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Mes audios (professeur)                                             */
-/* ------------------------------------------------------------------ */
 
 export function ProfAudiosScreen() {
   const { colors } = useApp();
@@ -262,7 +250,6 @@ export function ProfAudiosScreen() {
       const [d] = await pick({ type: [types.audio] });
       setFile({ uri: d.uri, name: d.name ?? "audio.m4a", type: d.type ?? "audio/mpeg" });
     } catch {
-      /* annulé */
     }
   };
 

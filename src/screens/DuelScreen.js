@@ -54,7 +54,7 @@ export default function DuelScreen({ route, navigation }) {
     if (!state || state.status === "finished") return undefined;
     const t = setInterval(load, POLL_MS);
     return () => clearInterval(t);
-  }, [state?.status, load]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [state?.status, load]); 
 
   useEffect(() => {
     if (state?.status !== "playing") return undefined;
@@ -70,7 +70,7 @@ export default function DuelScreen({ route, navigation }) {
 
   useEffect(() => {
     if (question && !feedback) qStart.current = Date.now();
-  }, [index, question?.question, feedback]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [index, question?.question, feedback]); 
 
   const left = question && qStart.current ? Math.max(0, state.seconds_per_question - (now - qStart.current) / 1000) : state?.seconds_per_question ?? 0;
 
@@ -121,7 +121,6 @@ export default function DuelScreen({ route, navigation }) {
     </Card>
   );
 
-  // Salon d'attente
   if (state.status === "waiting")
     return (
       <Screen>
@@ -144,7 +143,6 @@ export default function DuelScreen({ route, navigation }) {
       </Screen>
     );
 
-  // Compte à rebours
   if (state.status === "playing" && startsIn > 0)
     return (
       <Screen contentStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center" }}>
@@ -153,7 +151,6 @@ export default function DuelScreen({ route, navigation }) {
       </Screen>
     );
 
-  // Partie terminée (ou en attente de l'adversaire)
   if (state.status === "finished" || state.me?.finished) {
     const won = state.status === "finished" && players[0]?.is_me;
     return (
@@ -193,7 +190,6 @@ export default function DuelScreen({ route, navigation }) {
     );
   }
 
-  // Question en cours
   if (!question) return <Screen contentStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center" }}><Spinner /></Screen>;
   const pct = left / state.seconds_per_question;
   return (

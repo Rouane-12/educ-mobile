@@ -18,7 +18,7 @@ import { useApp } from "./AppContext";
 const NotificationsContext = createContext(null);
 const POLL_MS = 30000;
 
-/** Compteur de non-lues, liste des notifications et ouverture de l'écran visé au toucher. */
+
 export function NotificationsProvider({ children, onOpen }) {
   const { user, settings } = useApp();
   const [items, setItems] = useState(null);
@@ -43,7 +43,7 @@ export function NotificationsProvider({ children, onOpen }) {
     [user],
   );
 
-  // Canal Android, permission, rappel quotidien.
+  
   useEffect(() => {
     setupChannels().catch(() => {});
     requestPermission().catch(() => {});
@@ -52,7 +52,7 @@ export function NotificationsProvider({ children, onOpen }) {
     scheduleReminder(settings.reminder, settings.reminderHour).catch(() => {});
   }, [settings.reminder, settings.reminderHour]);
 
-  // Connecté : enregistrement push + interrogation régulière.
+  
   useEffect(() => {
     if (!user) {
       setItems(null);
@@ -71,7 +71,7 @@ export function NotificationsProvider({ children, onOpen }) {
     };
   }, [user, refresh]);
 
-  // Toucher une notification ouvre le bon écran.
+  
   useEffect(() => {
     const go = (data) => data && openRef.current?.(data);
     initialNotificationData().then(go).catch(() => {});

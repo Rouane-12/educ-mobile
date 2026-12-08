@@ -7,7 +7,6 @@ import { useApp } from "../context/AppContext";
 import { alpha, GUTTER, radius } from "../theme";
 import { Button, H2, T } from "./ui";
 
-// Même format que le site : la copie est un texte Markdown avec ### Introduction / Développement / Conclusion.
 export const DISSERTATION_MATIERES = ["Français", "Philosophie", "SVT", "Histoire-Géographie"];
 const DISSERT_RE =
   /dissert|rédaction|rédige[rz]?\b|production écrite|commentaire (composé|de texte)|essai|sujet de réflexion|argumentez|argumente[rz]?\b|discutez|développe[rz]? (une|un|ta|votre)|exploitation de documents|en une (vingtaine|quinzaine|trentaine) de lignes|introduction.{0,40}conclusion/i;
@@ -127,7 +126,6 @@ function Section({ n, title, color, count, children }) {
   );
 }
 
-/** Espace de rédaction structuré : introduction, développement en parties, conclusion. */
 export function DissertationInput({ value = "", onChange, matiere = "" }) {
   const { colors } = useApp();
   const methode = METHODE[matiere] ?? METHODE.Français;

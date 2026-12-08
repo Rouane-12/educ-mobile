@@ -5,7 +5,6 @@ import LinearGradient from "react-native-linear-gradient";
 import { useApp } from "../context/AppContext";
 import { H2, Screen, Spinner, T } from "./ui";
 
-/** Écran d'attente pendant que l'IA rédige (étapes qui défilent, comme sur le site). */
 export function GeneratingScreen({ title, steps = [] }) {
   const { colors } = useApp();
   const [step, setStep] = useState(0);

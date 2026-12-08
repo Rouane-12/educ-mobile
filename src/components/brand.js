@@ -1,4 +1,3 @@
-// Identité visuelle et petites animations partagées (accueil, présentation, connexion).
 import { GraduationCap } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Easing, Image, Pressable, Text, View } from "react-native";
@@ -6,7 +5,6 @@ import LinearGradient from "react-native-linear-gradient";
 import { useApp } from "../context/AppContext";
 import { alpha } from "../theme";
 
-// Photos libres de droits (Pexels), les mêmes que sur le site, en taille réduite pour le mobile.
 const pexels = (id, w = 900) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 export const IMAGES = {
   hero: pexels(34162714, 1000),
@@ -19,7 +17,6 @@ export const IMAGES = {
   auth: pexels(5965612),
 };
 
-/** Logo carré (dégradé orange + toque). */
 export function LogoMark({ size = 44, style }) {
   const { colors } = useApp();
   return (
@@ -47,7 +44,6 @@ export function LogoMark({ size = 44, style }) {
   );
 }
 
-/** « EduBénin » avec la deuxième moitié en couleur. */
 export function Wordmark({ size = 22, light }) {
   const { colors, fs } = useApp();
   return (
@@ -57,7 +53,6 @@ export function Wordmark({ size = 22, light }) {
   );
 }
 
-/** Apparition en fondu + glissement (décalable avec `delay`). */
 export function FadeIn({ delay = 0, from = 18, duration = 520, style, children, axis = "y" }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -73,7 +68,6 @@ export function FadeIn({ delay = 0, from = 18, duration = 520, style, children, 
   );
 }
 
-/** Zone cliquable qui s'enfonce légèrement au toucher. */
 export function PressScale({ onPress, style, children, scaleTo = 0.96, ...rest }) {
   const s = useRef(new Animated.Value(1)).current;
   const to = (v) => Animated.spring(s, { toValue: v, useNativeDriver: true, speed: 40, bounciness: 6 }).start();
@@ -84,7 +78,6 @@ export function PressScale({ onPress, style, children, scaleTo = 0.96, ...rest }
   );
 }
 
-/** Bulle de couleur floue qui flotte doucement (décor de fond). */
 export function Blob({ size = 220, color, style, duration = 5200, dx = 24, dy = 18 }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -120,7 +113,6 @@ export function Blob({ size = 220, color, style, duration = 5200, dx = 24, dy = 
   );
 }
 
-/** Pulsation douce en boucle (badges, icônes mises en avant). */
 export function Pulse({ children, style, min = 0.94, max = 1.06, duration = 1400 }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -136,10 +128,6 @@ export function Pulse({ children, style, min = 0.94, max = 1.06, duration = 1400
   return <Animated.View style={[style, { transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [min, max] }) }] }]}>{children}</Animated.View>;
 }
 
-/**
- * Photo distante avec repli élégant : en mode « économie de données », ou si l'image ne charge pas,
- * on affiche un dégradé aux couleurs de l'app (aucune zone vide ou cassée).
- */
 export function Photo({ uri, style, children, overlay = true, radius = 0 }) {
   const { colors, settings } = useApp();
   const [failed, setFailed] = useState(false);
@@ -167,7 +155,6 @@ export function Photo({ uri, style, children, overlay = true, radius = 0 }) {
   );
 }
 
-/** Pastille d'icône colorée. */
 export function IconBadge({ icon: Icon, tone = "primary", size = 44, style }) {
   const { colors } = useApp();
   const c = colors[tone] ?? colors.primary;

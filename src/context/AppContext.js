@@ -6,7 +6,6 @@ import { palettes } from "../theme";
 
 const AppContext = createContext(null);
 
-/** Session (utilisateur connecté) + réglages (thème, taille du texte, notifications). */
 export function AppProvider({ children }) {
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState(null);
@@ -31,8 +30,6 @@ export function AppProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    // Démarrage : l'interface s'affiche dès que le stockage local est lu (jamais bloquée par
-    // une erreur ou par un serveur lent) ; le compte est vérifié ensuite en arrière-plan.
     let done = false;
     const open = () => {
       if (!done) {
@@ -46,7 +43,6 @@ export function AppProvider({ children }) {
         await initClient();
         setSettingsState({ ...defaultSettings, ...(await getJSON(K.settings, {})) });
       } catch {
-        /* réglages par défaut */
       } finally {
         clearTimeout(safety);
         open();

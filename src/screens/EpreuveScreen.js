@@ -16,9 +16,7 @@ import { localStore } from "../lib/storage";
 import { useCountdown } from "../lib/useCountdown";
 import { alpha, radius } from "../theme";
 
-/** Quiz Épreuve IA : l'élève compose, l'IA corrige et note sur 20. */
 export default function EpreuveScreen({ route, navigation }) {
-  // `target` : { kind: "devoir" | "blanc", id, deadline } -> copie rendue au serveur, correction plus tard.
   const { epreuve, timed, target } = route.params;
   const { user, colors } = useApp();
   const total = target?.deadline
@@ -35,7 +33,6 @@ export default function EpreuveScreen({ route, navigation }) {
   const leftRef = useRef(left);
   leftRef.current = left;
 
-  // Quitter par erreur une épreuve en cours : on demande confirmation.
   useFocusEffect(
     useCallback(() => {
       if (result) return undefined;
@@ -90,7 +87,6 @@ export default function EpreuveScreen({ route, navigation }) {
           sa: "Quiz Épreuve IA",
         });
         if (user) quizApi.saveAttempt({ matiere: epreuve.matiere, score: Math.round(res.note), total: 20, duration_sec: used }).catch(() => {});
-        // Si l'élève a quitté l'application pendant la correction, il est prévenu.
         showNotification({ title: `Copie corrigée : ${res.note}/20`, body: `${epreuve.matiere} · ${epreuve.titre}`, data: { screen: "Progression" } }).catch(() => {});
       } catch (e) {
         toast.error(e.message);
@@ -170,7 +166,6 @@ export default function EpreuveScreen({ route, navigation }) {
   return <EpreuveSheet {...{ epreuve, questions, reponses, setReponses, confirm, setConfirm, submit }} />;
 }
 
-/** Correction détaillée (épreuve IA, devoir, examen blanc). */
 export function EpreuveCorrectionView({ epreuve, reponses = {}, result }) {
   const { colors } = useApp();
   const byId = Object.fromEntries((result?.details ?? []).map((d) => [d.id, d]));

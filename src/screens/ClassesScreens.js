@@ -1,4 +1,3 @@
-// Classes des profs, devoirs, profil public du prof et gains (programme Profs partenaires).
 import Clipboard from "@react-native-clipboard/clipboard";
 import { useFocusEffect } from "@react-navigation/native";
 import { Award, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Coins, Copy, HandCoins, Lock, LogIn, LogOut, Plus, School, Share2, Star, Trash2, UserMinus, Users, XCircle } from "lucide-react-native";
@@ -17,7 +16,6 @@ import { alpha, radius } from "../theme";
 import { CoursSection, NewCoursSheet } from "./CoursScreens";
 import { EpreuveCorrectionView } from "./EpreuveScreen";
 
-// ---------------------------------------------------------------- Liste des classes
 export function ClassesScreen({ navigation, route }) {
   const { isProf, colors } = useApp();
   const [list, setList] = useState(null);
@@ -120,7 +118,6 @@ function CreateClasse({ open, onClose, onCreated }) {
   );
 }
 
-// ---------------------------------------------------------------- Une classe
 export function ClasseScreen({ route, navigation }) {
   const { id } = route.params;
   const { colors } = useApp();
@@ -316,7 +313,6 @@ function NewDevoir({ classe, open, onClose, onCreated }) {
   );
 }
 
-// ---------------------------------------------------------------- Un devoir
 export function DevoirScreen({ route, navigation }) {
   const { id } = route.params;
   const { colors } = useApp();
@@ -445,7 +441,6 @@ function DevoirResults({ devoir, navigation }) {
   );
 }
 
-// ---------------------------------------------------------------- Profil public d'un prof
 function Stat({ v, l }) {
   return (
     <Card style={{ flexBasis: "30%", flexGrow: 1, alignItems: "center", gap: 2 }}>
@@ -489,7 +484,6 @@ export function ProfProfilScreen({ route }) {
   );
 }
 
-// ---------------------------------------------------------------- Gains du prof
 export function GainsScreen() {
   const { colors } = useApp();
   const [g, setG] = useState(null);

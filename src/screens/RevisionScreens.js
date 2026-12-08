@@ -1,4 +1,3 @@
-// Réviser : fiches des profs (texte + vocal + cartes), révision espacée, questions aux profs.
 import { pick, types } from "@react-native-documents/picker";
 import { useFocusEffect } from "@react-navigation/native";
 import { BookOpen, Check, Headphones, ImagePlus, Layers, MessageCircleQuestion, Mic, PartyPopper, Play, Plus, RotateCw, Search, Send, Sparkles, ThumbsUp, Trash2, X } from "lucide-react-native";
@@ -23,7 +22,6 @@ export const REVISION_TABS = [
 
 const playAudio = (url) => Linking.openURL(apiUrl(url)).catch(() => toast.error("Impossible de lire l'audio"));
 
-// ---------------------------------------------------------------- Liste des fiches
 export function FichesScreen({ navigation }) {
   const { isProf } = useApp();
   const [niveau, setNiveau] = useState("");
@@ -113,7 +111,6 @@ function CreateFiche({ open, onClose, onCreated }) {
           const [a] = await pick({ type: [types.audio] });
           setAudio(a);
         } catch {
-          /* annulé */
         }
       }} />
       <Button title="Cartes proposées par EduIA" variant="secondary" icon={Sparkles} loading={busy === "ai"} disabled={f.contenu.trim().length < 80} onPress={async () => {
@@ -137,7 +134,6 @@ function CreateFiche({ open, onClose, onCreated }) {
   );
 }
 
-// ---------------------------------------------------------------- Une fiche + révision des cartes
 export function FicheScreen({ route, navigation }) {
   const { id } = route.params;
   const { user, colors } = useApp();
@@ -224,7 +220,6 @@ export function CartesScreen({ route, navigation }) {
   );
 }
 
-// ---------------------------------------------------------------- Questions aux profs
 export function QuestionsScreen({ navigation }) {
   const { user, isProf } = useApp();
   const [scope, setScope] = useState(isProf ? "a_repondre" : "all");
@@ -342,7 +337,6 @@ export function QuestionScreen({ route, navigation }) {
               const [x] = await pick({ type: [types.audio] });
               setAudio(x);
             } catch {
-              /* annulé */
             }
           }} />
           <Button title="Répondre" icon={Send} loading={sending} disabled={!texte.trim() && !audio} onPress={async () => {

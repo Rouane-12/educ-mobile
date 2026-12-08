@@ -1,4 +1,3 @@
-// Client HTTP vers le backend Django (même API que le site) : JWT + renouvellement automatique.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DeviceEventEmitter } from "react-native";
 import { DEFAULT_API_URL } from "../config/env";
@@ -17,9 +16,7 @@ export class ApiError extends Error {
   }
 }
 
-/** Charge l'adresse du serveur et les jetons enregistrés (au démarrage). */
 export async function initClient() {
-  // AsyncStorage v3 : getMany renvoie un objet { clé: valeur } (multiGet n'existe plus).
   try {
     const v = await AsyncStorage.getMany([K.apiUrl, K.access, K.refresh]);
     if (v[K.apiUrl]) API_BASE = v[K.apiUrl];
@@ -59,7 +56,6 @@ export const tokens = {
   },
 };
 
-/** Prévenu quand la session expire (refresh refusé). */
 export const onLogout = (fn) => {
   listeners.add(fn);
   return () => listeners.delete(fn);
@@ -89,7 +85,6 @@ async function refreshAccess() {
   return refreshing;
 }
 
-/** fetch avec délai maximal : un serveur injoignable ne bloque jamais l'application. */
 function fetchWithTimeout(url, init, ms) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), ms);
@@ -99,7 +94,6 @@ function fetchWithTimeout(url, init, ms) {
 export async function rawFetch(path, init = {}, retry = true) {
   const headers = { ...(init.headers || {}) };
   if (access) headers.Authorization = `Bearer ${access}`;
-  // Génération / correction par l'IA : jusqu'à ~2 min 30 côté serveur.
   const ms = init.timeout ?? (path.startsWith("/api/ai/") ? 200000 : 20000);
   const res = await fetchWithTimeout(apiUrl(path), { ...init, headers }, ms);
   if (res.status === 401 && retry && refresh) {
@@ -108,7 +102,6 @@ export async function rawFetch(path, init = {}, retry = true) {
   return res;
 }
 
-/** Requête JSON. `body` objet -> JSON, FormData -> multipart. */
 export async function api(path, { method = "GET", body, query } = {}) {
   let url = path;
   if (query) {
@@ -129,7 +122,6 @@ export async function api(path, { method = "GET", body, query } = {}) {
   try {
     res = await rawFetch(url, init);
   } catch {
-    // Hors ligne : on renvoie la dernière réponse connue (marquée `offline`) pour que l'écran reste utilisable.
     if (cacheKey) {
       const cached = await AsyncStorage.getItem(cacheKey).catch(() => null);
       if (cached) {
@@ -151,23 +143,16 @@ export async function api(path, { method = "GET", body, query } = {}) {
 }
 
 const offlineListeners = new Set();
-/** Prévenu quand l'application passe hors ligne (données en cache) ou revient en ligne. */
 export const onOffline = (fn) => {
   offlineListeners.add(fn);
   return () => offlineListeners.delete(fn);
 };
 
-/** Vide le cache hors ligne (déconnexion, changement de compte). */
 export async function clearApiCache() {
   const keys = (await AsyncStorage.getAllKeys().catch(() => [])).filter((k) => k.startsWith("edubenin:cache:"));
   if (keys.length) await AsyncStorage.removeMany(keys).catch(() => {});
 }
 
-/**
- * Flux SSE d'EduIA. `fetch` de React Native ne lit pas les réponses en continu :
- * on passe par XMLHttpRequest, dont `onprogress` livre le texte au fur et à mesure.
- * Renvoie { promise, abort }.
- */
 export function streamChat(body, onDelta) {
   const xhr = new XMLHttpRequest();
   let seen = 0;
@@ -220,7 +205,6 @@ export function streamChat(body, onDelta) {
           try {
             data = JSON.parse(xhr.responseText) || {};
           } catch {
-            /* rien */
           }
           if (xhr.status === 402 && data.code === "quota") DeviceEventEmitter.emit("edubenin:paywall", data);
           reject(Object.assign(new Error(data.error || `Erreur ${xhr.status}`), { status: xhr.status, code: data.code }));
@@ -242,7 +226,6 @@ export function streamChat(body, onDelta) {
   return { promise: send(true), abort: () => xhr.abort() };
 }
 
-/** Envoi d'un gros fichier (vidéo de cours) avec la progression (0 → 1), sans limite de 20 s. */
 export async function uploadWithProgress(path, formData, onProgress) {
   const send = () =>
     new Promise((resolve, reject) => {
@@ -256,7 +239,6 @@ export async function uploadWithProgress(path, formData, onProgress) {
         try {
           data = JSON.parse(xhr.responseText || "null");
         } catch {
-          /* réponse vide */
         }
         resolve({ status: xhr.status, data });
       };

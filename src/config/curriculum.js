@@ -1,15 +1,15 @@
-// Programme béninois — référence unique pour les séries, matières, catégories et thèmes.
-//
-// Sources :
-//  - BAC : « Liste des épreuves à l'examen du Baccalauréat », Office du Baccalauréat du Bénin
-//    (https://www.officedubacbenin.bj/spip.php?article11, arrêté 016-2003 modifié) : séries,
-//    épreuves écrites/pratiques, coefficients et durées ci-dessous.
-//  - BEPC : matières des épreuves écrites telles qu'elles figurent sur les sujets du BEPC béninois
-//    (Communication écrite, Lecture, Anglais, Mathématiques, PCT, SVT, Histoire-Géographie).
-//  - Thèmes : situations d'apprentissage (SA) quand elles sont connues (PCT Terminale C/D/E,
-//    manuel béninois « Collection l'Éveil »), sinon grands thèmes du programme béninois.
 
-// ---------------------------------------------------------------- Catégories
+
+
+
+
+
+
+
+
+
+
+
 export const CATEGORIES = [
   { key: "lettres", label: "Lettres & langues", tone: "secondary" },
   { key: "sciences", label: "Sciences", tone: "primary" },
@@ -18,10 +18,10 @@ export const CATEGORIES = [
   { key: "gestion", label: "Gestion & commerce", tone: "success" },
 ];
 
-// ---------------------------------------------------------------- Matières
-// `bac` / `bepc` : thèmes (ou SA) utilisés pour filtrer les quiz et guider l'IA.
+
+
 export const MATIERES = {
-  // Lettres & langues
+  
   "Français": {
     cat: "lettres",
     bac: ["Commentaire composé", "Dissertation littéraire", "Résumé et discussion d'un texte argumentatif", "Littérature béninoise et africaine", "Étude de la langue (figures de style, grammaire)"],
@@ -46,7 +46,7 @@ export const MATIERES = {
     bac: ["La conscience et l'inconscient", "La liberté", "Le travail", "Autrui et la société", "L'État, la politique et le droit", "La science et la technique", "La religion", "L'art", "La vérité et la raison"],
   },
 
-  // Sciences
+  
   "Mathématiques": {
     cat: "sciences",
     bac: ["Nombres complexes", "Limites et continuité", "Dérivation et étude de fonctions", "Fonctions logarithme et exponentielle", "Primitives et calcul intégral", "Suites numériques", "Équations différentielles", "Dénombrement et probabilités", "Statistiques à deux variables", "Géométrie dans l'espace"],
@@ -65,7 +65,7 @@ export const MATIERES = {
     bepc: ["Digestion et absorption", "Contrôle nerveux", "Reproduction humaine", "Réponses immunitaires et santé", "Techniques biomédicales (vaccins, transfusion)"],
   },
 
-  // Sciences humaines & sociales
+  
   "Histoire-Géographie": {
     cat: "humaines",
     bac: ["Décolonisation et indépendances africaines", "La Guerre froide et les relations internationales", "Le Bénin de 1960 à la Conférence nationale de 1990", "Intégration régionale : CEDEAO et UEMOA", "Économie et population du Bénin", "Mondialisation et grandes puissances"],
@@ -77,7 +77,7 @@ export const MATIERES = {
   },
   "Géographie économique": { cat: "humaines", bac: ["Ressources et activités économiques du Bénin", "Échanges et transports", "Économie mondiale"] },
 
-  // Techniques industrielles
+  
   "Construction mécanique": { cat: "industriel", bac: ["Lecture de plans et cotation", "Liaisons mécaniques", "Transmission de puissance", "Dimensionnement"] },
   "Mécanique": { cat: "industriel", bac: ["Statique", "Cinématique", "Dynamique", "Résistance des matériaux"] },
   "Automatique": { cat: "industriel", bac: ["Logique combinatoire", "GRAFCET", "Capteurs et actionneurs"] },
@@ -92,7 +92,7 @@ export const MATIERES = {
   "Procédés de construction": { cat: "industriel", bac: ["Gros œuvre", "Second œuvre", "Matériaux de construction"] },
   "Eau et assainissement": { cat: "industriel", bac: ["Traitement de l'eau", "Réseaux hydrauliques", "Assainissement", "Mobilisation des ressources en eau"] },
 
-  // Gestion & commerce
+  
   "Étude de cas": { cat: "gestion", bac: ["Comptabilité générale", "Comptabilité analytique", "Gestion financière", "Gestion commerciale"] },
   "Droit": { cat: "gestion", bac: ["Droit administratif", "Droit du travail", "Finances publiques", "Droit commercial"] },
   "Mathématiques appliquées": { cat: "gestion", bac: ["Mathématiques financières", "Statistiques", "Suites et intérêts"] },
@@ -100,9 +100,9 @@ export const MATIERES = {
   "Compte rendu, PV et rapport": { cat: "gestion", bac: ["Compte rendu", "Procès-verbal", "Rapport"] },
 };
 
-// ---------------------------------------------------------------- Séries du BAC
-// e : épreuves du premier groupe [matière, coefficient, durée en minutes] (EPS : coef 1 pour toutes).
-// lv : séries où l'élève choisit sa/ses langue(s) vivante(s) (Anglais obligatoire en LV1 ou LV2).
+
+
+
 export const BAC_SERIES = [
   { code: "A1", label: "Série A1 — Lettres-Langues", group: "Enseignement général",
     e: [["Français", 5, 240], ["Philosophie", 4, 240], ["Histoire-Géographie", 3, 240], ["Anglais", 3, 180], ["Allemand", 2, 120], ["Espagnol", 2, 120], ["Mathématiques", 2, 90], ["SVT", 2, 90]], lv: true },
@@ -136,8 +136,8 @@ export const BAC_SERIES = [
 
 export const SERIE_GROUPS = ["Enseignement général", "Enseignement technique", "Enseignement tertiaire"];
 
-// ---------------------------------------------------------------- BEPC
-// Épreuves écrites du BEPC (durées indicatives pour l'épreuve type générée).
+
+
 export const BEPC_EPREUVES = [
   ["Communication écrite", null, 120],
   ["Lecture", null, 120],
@@ -149,8 +149,8 @@ export const BEPC_EPREUVES = [
 ];
 export const MATIERES_BEPC = BEPC_EPREUVES.map(([m]) => m);
 
-// ---------------------------------------------------------------- Divers
-export const ANNEES = Array.from({ length: 12 }, (_, i) => 2026 - i); // 2026..2015
+
+export const ANNEES = Array.from({ length: 12 }, (_, i) => 2026 - i); 
 export const SESSIONS = ["Normale", "Remplacement", "Rattrapage"];
 export const DIFFICULTES = [
   { value: "tres_facile", label: "Très facile" },
@@ -161,17 +161,17 @@ export const DIFFICULTES = [
 ];
 export const difficulteLabel = (v) => DIFFICULTES.find((d) => d.value === v)?.label ?? v;
 
-// ---------------------------------------------------------------- Aides
+
 export const serieByCode = (code) => BAC_SERIES.find((s) => s.code === code);
 
-/** Matières écrites d'une série (ou du BEPC), triées par coefficient décroissant. */
+
 export function matieresFor(examType, serie) {
   if (examType === "BEPC") return MATIERES_BEPC;
   if (!serie) return ALL_BAC_MATIERES;
   return serieByCode(serie)?.e.map(([m]) => m) ?? [];
 }
 
-/** Coefficient et durée officiels d'une matière dans une série. */
+
 export function epreuveInfo(examType, serie, matiere) {
   const list = examType === "BEPC" ? BEPC_EPREUVES : serieByCode(serie)?.e ?? [];
   const row = list.find(([m]) => m === matiere);
@@ -184,12 +184,12 @@ export const categoryOf = (matiere) => MATIERES[matiere]?.cat ?? "lettres";
 export const categoryLabel = (key) => CATEGORIES.find((c) => c.key === key)?.label ?? key;
 export const matiereLabel = (m) => (MATIERES[m]?.full ? `${m} — ${MATIERES[m].full}` : m);
 
-/** Regroupe une liste de matières par catégorie, dans l'ordre de CATEGORIES. */
+
 export function groupByCategory(list) {
   return CATEGORIES.map((c) => ({ ...c, items: list.filter((m) => categoryOf(m) === c.key) })).filter((g) => g.items.length);
 }
 
-/** Thèmes / SA d'une matière pour le niveau donné. */
+
 export const themesFor = (examType, matiere) => MATIERES[matiere]?.[examType === "BEPC" ? "bepc" : "bac"] ?? [];
 
 export const formatDuree = (min) => (min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? String(min % 60).padStart(2, "0") : ""}` : `${min} min`);

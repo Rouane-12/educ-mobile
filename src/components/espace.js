@@ -1,4 +1,3 @@
-// Composants partagés des nouveaux espaces (classes, révisions, examen blanc, Pass).
 import { Flag, Star } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
@@ -35,7 +34,6 @@ const REASONS = [
   ["autre", "Autre"],
 ];
 
-/** Bouton « Signaler » + feuille de signalement (modération). */
 export function ReportButton({ type, id, label = "Signaler", defaultReason = "autre" }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState(defaultReason);
@@ -82,7 +80,6 @@ export function ReportButton({ type, id, label = "Signaler", defaultReason = "au
   );
 }
 
-/** Compte à rebours lisible jusqu'à une date. */
 export function useCountdownTo(target) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -96,7 +93,6 @@ export function useCountdownTo(target) {
   return { s, label: d ? `${d} j ${h} h` : h ? `${h} h ${m} min` : `${m} min ${s % 60} s` };
 }
 
-/** Rangée d'onglets d'un espace (ex. Réviser). */
 export function SpaceTabs({ items, current, onPress }) {
   const { colors } = useApp();
   return (
@@ -118,7 +114,6 @@ export function SpaceTabs({ items, current, onPress }) {
   );
 }
 
-/** Barre de progression simple (gains, matières). */
 export function ProgressBar({ value, max = 100, tone }) {
   const { colors } = useApp();
   const pct = Math.min(100, Math.round((value / Math.max(1, max)) * 100));

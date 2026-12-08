@@ -1,4 +1,3 @@
-// Palette EduBénin : exactement les couleurs du site (frontend/src/styles/base/_theme.scss).
 export const palettes = {
   dark: {
     mode: "dark",
@@ -54,10 +53,8 @@ export const palettes = {
 
 export const radius = { sm: 9, md: 14, lg: 20, xl: 26, full: 999 };
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };
-/** Marge latérale de l'écran : identique au site (16 px). */
 export const GUTTER = 16;
 
-/** Couleur avec transparence à partir d'un #rrggbb. */
 export function alpha(hex, a) {
   if (!hex?.startsWith("#") || hex.length !== 7) return hex;
   const n = parseInt(hex.slice(1), 16);

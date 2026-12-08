@@ -3,7 +3,6 @@ import MarkdownDisplay from "react-native-markdown-display";
 import { useApp } from "../context/AppContext";
 import { alpha } from "../theme";
 
-/** Les formules LaTeX ($…$) ne sont pas rendues nativement : on les affiche lisiblement en code. */
 const prepare = (s = "") =>
   String(s)
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, f) => `\n\`\`\`\n${f.trim()}\n\`\`\`\n`)

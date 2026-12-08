@@ -15,7 +15,6 @@ const norm = (s) => (s ?? "").trim().toLowerCase();
 const isCorrect = (q, ans) => !!ans && norm(ans) === norm(q.answer);
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
-/** Quiz Professeur : mode révision (correction immédiate) ou examen (correction à la fin). */
 export default function ProfQuizRunScreen({ route, navigation }) {
   const { questions, mode, matiere, serie, examType, quizId } = route.params;
   const { user, colors } = useApp();
@@ -41,7 +40,7 @@ export default function ProfQuizRunScreen({ route, navigation }) {
     });
   }, [navigation, done, seconds, colors, matiere]);
 
-  useEffect(() => setDraft(answers[q?.id] ?? ""), [i]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => setDraft(answers[q?.id] ?? ""), [i]); 
 
   const answer = (val) => {
     if (reveal[q.id]) return;

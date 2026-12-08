@@ -14,7 +14,6 @@ export function formatDate(d, withTime = true) {
   return withTime ? `${date} ${pad(x.getHours())}:${pad(x.getMinutes())}` : date;
 }
 
-/** « il y a 5 min », « hier », … */
 export function timeAgo(d) {
   const diff = (Date.now() - new Date(d).getTime()) / 1000;
   if (diff < 60) return "à l'instant";

@@ -1,8 +1,3 @@
-// Copie l'APK Android compilé dans le site web (page /application, bouton « Télécharger »).
-// Usage : npm run android:release   puis   npm run android:publish
-//
-// Un seul APK (processeurs ARM 64 bits ET 32 bits) : il s'installe sur tous les téléphones,
-// sans que l'utilisateur ait à choisir une version (un mauvais choix donnait « pas compatible »).
 const fs = require("fs");
 const path = require("path");
 
@@ -16,7 +11,6 @@ if (!fs.existsSync(src)) {
 }
 fs.mkdirSync(destDir, { recursive: true });
 fs.copyFileSync(src, path.join(destDir, "edubenin.apk"));
-// L'ancienne version 32 bits séparée n'est plus proposée.
 const legacy = path.join(destDir, "edubenin-ancien.apk");
 if (fs.existsSync(legacy)) fs.unlinkSync(legacy);
 

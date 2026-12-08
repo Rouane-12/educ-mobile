@@ -1,4 +1,4 @@
-// Examen blanc national, planning, Pass EduIA, pages légales.
+
 import { useFocusEffect } from "@react-navigation/native";
 import { CalendarCheck, CheckCircle2, Clock, Crown, Flame, Lock, Medal, PlayCircle, Scale, Sparkles, Target, Trophy, Wand2 } from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
@@ -24,7 +24,7 @@ const hour = (d) => {
   return `${String(x.getHours()).padStart(2, "0")}:${String(x.getMinutes()).padStart(2, "0")}`;
 };
 
-// ---------------------------------------------------------------- Examen blanc national
+
 export function ExamenBlancScreen({ navigation }) {
   const { user, colors } = useApp();
   const [examType, setExamType] = useState(user?.niveau === "3ème" ? "BEPC" : "BAC");
@@ -40,7 +40,7 @@ export function ExamenBlancScreen({ navigation }) {
   useEffect(() => {
     if (!data?.examen) return;
     examBlancApi.classement(data.examen.id, { scope, exam_type: examType, serie: examType === "BAC" ? serie : undefined }).then(setCl).catch(() => setCl(null));
-  }, [data?.examen, scope, examType, serie]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [data?.examen, scope, examType, serie]); 
 
   const days = {};
   for (const c of data?.compositions ?? []) (days[new Date(c.opens_at).toDateString()] ??= []).push(c);
@@ -142,7 +142,7 @@ export function CompositionScreen({ route, navigation }) {
   );
 }
 
-// ---------------------------------------------------------------- Planning
+
 export function PlanningScreen({ navigation }) {
   const { colors } = useApp();
   const [p, setP] = useState(null);
@@ -186,14 +186,14 @@ export function PlanningScreen({ navigation }) {
   );
 }
 
-// ---------------------------------------------------------------- Pass EduIA
+
 export function PassScreen() {
   const { colors } = useApp();
   const [st, setSt] = useState(null);
   const [paying, setPaying] = useState(null);
   const load = useCallback(() => billingApi.status().then(setSt).catch(() => setSt(false)), []);
   useFocusEffect(useCallback(() => { load(); }, [load]));
-  // Retour dans l'application après le paiement (page FedaPay ouverte dans le navigateur) : on revérifie.
+  
   useEffect(() => {
     const sub = AppState.addEventListener("change", (s) => {
       if (s === "active" && paying) {
@@ -241,7 +241,7 @@ export function PassScreen() {
   );
 }
 
-// ---------------------------------------------------------------- Pages légales
+
 export const LEGAL = [
   ["conditions-utilisation", "Conditions d'utilisation"],
   ["confidentialite", "Confidentialité"],

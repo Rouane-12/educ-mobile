@@ -352,7 +352,7 @@ export default function IaScreen({ navigation }) {
         }}
       />
 
-      {/* Historique des conversations */}
+      {}
       <Modal visible={drawer} animationType="slide" transparent onRequestClose={() => setDrawer(false)}>
         <View style={{ flex: 1, flexDirection: "row" }}>
           <SafeAreaView style={{ width: "86%", maxWidth: 360, backgroundColor: colors.card, borderRightWidth: 1, borderColor: colors.border }}>
@@ -432,7 +432,7 @@ const IMPORT_HELP = {
   explique: "L'exercice expliqué pas à pas (idéal avec une photo de ton cahier).",
 };
 
-/** Importer une épreuve (PDF) ou jusqu'à 4 photos d'exercice (appareil photo ou galerie). */
+
 function ImportSheet({ open, onClose, conversationId, onImported }) {
   const { colors } = useApp();
   const [files, setFiles] = useState([]);
@@ -452,7 +452,7 @@ function ImportSheet({ open, onClose, conversationId, onImported }) {
       const [d] = await pick({ type: [types.pdf] });
       setFiles([{ uri: d.uri, name: d.name ?? "epreuve.pdf", type: "application/pdf" }]);
     } catch {
-      /* annulé */
+      
     }
   };
 

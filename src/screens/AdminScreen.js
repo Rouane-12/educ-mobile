@@ -1,4 +1,3 @@
-// Espace admin (supervision) : comptes, signalements et gains des professeurs, comme sur le site.
 import { Archive, Ban, Check, Coins, Flag, HandCoins, Play, Search, ShieldCheck, Trash2, UserPlus, UsersRound } from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
 import { Alert, View } from "react-native";
@@ -65,7 +64,6 @@ export default function AdminScreen() {
   );
 }
 
-// ---------------------------------------------------------------- Comptes
 function UsersBlock() {
   const { colors } = useApp();
   const [q, setQ] = useState("");
@@ -221,7 +219,6 @@ function UsersBlock() {
   );
 }
 
-// ---------------------------------------------------------------- Signalements
 function ReportsBlock() {
   const [status, setStatus] = useState("open");
   const [rows, setRows] = useState(null);
@@ -288,7 +285,6 @@ function ReportsBlock() {
   );
 }
 
-// ---------------------------------------------------------------- Gains des professeurs
 function EarningsBlock() {
   const { colors } = useApp();
   const [status, setStatus] = useState("pending");

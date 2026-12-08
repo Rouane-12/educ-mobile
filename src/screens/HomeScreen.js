@@ -35,7 +35,6 @@ import { useApp } from "../context/AppContext";
 import { localStore } from "../lib/storage";
 import { alpha, GUTTER, radius } from "../theme";
 
-/* ---------- petits blocs ---------- */
 
 function SectionTitle({ eyebrow, title, accent, delay = 0 }) {
   const { colors } = useApp();
@@ -49,7 +48,6 @@ function SectionTitle({ eyebrow, title, accent, delay = 0 }) {
   );
 }
 
-/** Nombre qui défile de 0 à `value`. */
 function Counter({ value, suffix = "", delay = 0 }) {
   const { colors } = useApp();
   const [n, setN] = useState(0);
@@ -141,7 +139,6 @@ function FeatureSlide({ f, width, onPress }) {
   );
 }
 
-/* ---------- écran ---------- */
 
 export default function HomeScreen({ navigation }) {
   const { colors, user, isProf } = useApp();
@@ -156,7 +153,6 @@ export default function HomeScreen({ navigation }) {
     const h = await localStore.quizHistory();
     const avg = h.length ? Math.round((h.reduce((s, r) => s + r.score / r.total, 0) / h.length) * 100) : 0;
     setStats({ total: h.length, avg });
-    // Le serveur répond-il ? Sinon on propose de vérifier la connexion.
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 8000);
@@ -218,7 +214,7 @@ export default function HomeScreen({ navigation }) {
           />
         }
       >
-        {/* ---------- Bandeau ---------- */}
+        {}
         <Photo uri={IMAGES.hero} style={{ minHeight: 400 }}>
           <Blob size={260} color={alpha(colors.primary, 0.35)} style={{ top: -90, right: -100 }} />
           <Blob size={180} color={alpha(colors.secondary, 0.25)} style={{ bottom: 40, left: -80 }} dx={-16} dy={-14} />
@@ -277,7 +273,7 @@ export default function HomeScreen({ navigation }) {
             </Card>
           )}
 
-          {/* ---------- Chiffres ---------- */}
+          {}
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
             <Stat value={BAC_SERIES.length} label="Séries du BAC couvertes" delay={150} />
             <Stat value={ANNEES.length} label="Années d'épreuves" delay={230} />
@@ -285,7 +281,7 @@ export default function HomeScreen({ navigation }) {
             <Stat value={100} suffix="%" label="Sujets et quiz gratuits" delay={390} />
           </View>
 
-          {/* ---------- Progression ---------- */}
+          {}
           {!isProf && stats && stats.total > 0 && (
             <FadeIn delay={200}>
               <PressScale onPress={() => go("Progression")}>
@@ -301,7 +297,7 @@ export default function HomeScreen({ navigation }) {
             </FadeIn>
           )}
 
-          {/* ---------- Accès rapides ---------- */}
+          {}
           <SectionTitle eyebrow="Réviser" title="Tout pour" accent="réussir" />
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
             {shortcuts.map((s, i) => (
@@ -309,7 +305,7 @@ export default function HomeScreen({ navigation }) {
             ))}
           </View>
 
-          {/* ---------- Découvrir (carrousel) ---------- */}
+          {}
           <SectionTitle eyebrow="Découvrir" title="Une seule app," accent="toute ta prépa" />
         </View>
         <ScrollView
@@ -333,7 +329,7 @@ export default function HomeScreen({ navigation }) {
         </View>
 
         <View style={{ paddingHorizontal: GUTTER, gap: 16 }}>
-          {/* ---------- Comment ça marche ---------- */}
+          {}
           {!user && (
             <>
               <SectionTitle eyebrow="Comment ça marche" title="Prêt en" accent="3 étapes" />
@@ -345,7 +341,7 @@ export default function HomeScreen({ navigation }) {
             </>
           )}
 
-          {/* ---------- Pass EduIA ---------- */}
+          {}
           <FadeIn delay={150}>
             <PressScale onPress={() => go(user ? "Pass" : "Auth")}>
               <LinearGradient colors={[colors.primary, colors.secondary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.xl, padding: 20, gap: 10, overflow: "hidden" }}>
@@ -367,7 +363,7 @@ export default function HomeScreen({ navigation }) {
             </PressScale>
           </FadeIn>
 
-          {/* ---------- Appel final ---------- */}
+          {}
           {!user && (
             <FadeIn delay={200}>
               <Card glow style={{ padding: 20, gap: 12, alignItems: "flex-start" }}>

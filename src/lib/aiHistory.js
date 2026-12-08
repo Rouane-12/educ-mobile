@@ -1,4 +1,3 @@
-// Historique EduIA : sur le serveur si connecté (partagé avec le site), sinon sur le téléphone.
 import { aiApi } from "../api/endpoints";
 import { uid } from "./format";
 import { getJSON, K, setJSON } from "./storage";

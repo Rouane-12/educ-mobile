@@ -1,10 +1,6 @@
 import { Component } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
-/**
- * Filet de sécurité : si un écran plante, on affiche un message et un bouton « Réessayer »
- * au lieu d'un écran figé ou d'une fermeture de l'application.
- */
 export class ErrorBoundary extends Component {
   state = { error: null };
 

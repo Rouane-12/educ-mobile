@@ -46,7 +46,6 @@ const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 export const navigationRef = createNavigationContainerRef();
 
-/** Ouvre l'écran visé par une notification ({screen, id}). */
 function openTarget(data = {}) {
   if (!navigationRef.isReady()) return setTimeout(() => openTarget(data), 400);
   const { screen, id } = data;
@@ -99,10 +98,9 @@ function Tabs() {
   );
 }
 
-/** Écran logo (au moins 1,6 s, le temps de lire le stockage), puis présentation au premier lancement. */
 function useIntro(ready) {
   const [minDone, setMinDone] = useState(false);
-  const [onboarded, setOnboarded] = useState(null); // null = pas encore lu
+  const [onboarded, setOnboarded] = useState(null); 
   useEffect(() => {
     const t = setTimeout(() => setMinDone(true), 1600);
     getJSON(K.onboarded, false)
@@ -118,7 +116,6 @@ function useIntro(ready) {
   return [stage, finish];
 }
 
-/** Première connexion (ou inscription) d'un compte sur ce téléphone : on ouvre le Guide de son rôle. */
 function useFirstLoginGuide(user, stage) {
   useEffect(() => {
     if (!user?.id || stage !== "app") return undefined;

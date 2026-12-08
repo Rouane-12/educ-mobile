@@ -1,7 +1,3 @@
-/**
- * Démarre vraiment l'application (en mémoire, sans téléphone) et ouvre chaque écran :
- * l'accueil doit s'afficher, et aucun écran ne doit planter ni écrire d'erreur.
- */
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import ReactTestRenderer, { act } from "react-test-renderer";
 import App, { navigationRef } from "../App";
@@ -102,7 +98,6 @@ function fakeFetch(url) {
   return Promise.resolve({ ok: status === 200, status, json: async () => body });
 }
 
-/** Tout le texte affiché à l'écran, mis bout à bout. */
 function text(r) {
   const out = [];
   const walk = (n) => {
@@ -116,7 +111,6 @@ function text(r) {
 }
 const flush = async (ms = 50) => act(() => new Promise((res) => setTimeout(res, ms)));
 
-/** Lance l'app : écran logo (1,6 s minimum), puis l'accueil (présentation déjà vue, sauf `firstLaunch`). */
 async function start({ firstLaunch = false } = {}) {
   if (!firstLaunch) await AsyncStorage.setItem("edubenin:onboarded", "true");
   let r;
@@ -124,12 +118,11 @@ async function start({ firstLaunch = false } = {}) {
     r = ReactTestRenderer.create(<App />);
   });
   await flush(200);
-  expect(text(r)).toContain("Réussis ton BAC et ton BEPC"); // écran logo
+  expect(text(r)).toContain("Réussis ton BAC et ton BEPC"); 
   await flush(1700);
   return r;
 }
 
-/** Appuie sur le premier élément cliquable dont le texte contient `label`. */
 async function press(r, label) {
   const node = r.root.findAll((n) => typeof n.props?.onPress === "function" && text({ toJSON: () => n }).includes(label))[0];
   if (!node) throw new Error(`Bouton introuvable : ${label}`);
@@ -142,7 +135,7 @@ async function open(r, name, params) {
   await act(async () =>
     TABS.includes(name) ? navigationRef.navigate("Tabs", { screen: name, params }) : navigationRef.navigate(name, params),
   );
-  await flush(450); // certaines listes attendent 250 ms avant de chercher (saisie)
+  await flush(450); 
   const t = text(r);
   expect(t).not.toContain("Oups, un souci d'affichage");
   return t;
@@ -157,7 +150,6 @@ beforeEach(async () => {
 });
 afterEach(() => {
   console.error.mockRestore?.();
-  // « act(...) » : simples avertissements des minuteurs de test, pas des bugs de l'application.
   expect(errors.filter((e) => !/not wrapped in act|act\(\.\.\.\)/.test(e))).toEqual([]);
 });
 
@@ -193,7 +185,6 @@ test("élève connecté : messages, défis, notifications, épreuve avec dissert
   const r = await start();
   await flush(900);
   expect(text(r)).toContain("Bonjour Ama");
-  // Première connexion de ce compte : le guide de l'élève s'ouvre tout seul.
   expect(text(r)).toContain("Ton guide d'élève");
   expect(await AsyncStorage.getItem("edubenin:guide:1")).toBe("true");
   for (const [name, params, expected] of [
@@ -231,12 +222,11 @@ test("élève connecté : messages, défis, notifications, épreuve avec dissert
   ]) {
     expect(await open(r, name, params)).toContain(expected);
   }
-  // L'épreuve affiche le chrono et la zone de rédaction structurée.
   await open(r, "Epreuve", { epreuve: EPREUVE, timed: true });
   const t = text(r);
   expect(t).toContain("Conclusion");
   expect(t).toContain("Ajouter une partie");
-  expect(t).toMatch(/[34]:[0-5]\d:[0-5]\d/); // chrono de 4 h de l'épreuve de philosophie
+  expect(t).toMatch(/[34]:[0-5]\d:[0-5]\d/); 
   await act(async () => r.unmount());
 });
 
@@ -278,7 +268,7 @@ test("premier lancement : écran logo puis présentation en 5 étapes (Suivant, 
   for (let i = 0; i < 4; i += 1) await press(r, "Suivant");
   expect(text(r)).toContain("Étape 5 sur 5");
   await press(r, "Commencer");
-  expect(text(r)).toContain("Plateforme béninoise"); // accueil
+  expect(text(r)).toContain("Plateforme béninoise"); 
   expect(await AsyncStorage.getItem("edubenin:onboarded")).toBe("true");
   await act(async () => r.unmount());
 });

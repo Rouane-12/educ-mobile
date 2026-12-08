@@ -1,4 +1,3 @@
-// Toutes les routes du backend (identiques au site web).
 import { api, uploadWithProgress } from "./client";
 
 export const authApi = {
@@ -97,7 +96,6 @@ export const classesApi = {
   setPhone: (telephone_paiement) => api("/api/classes/gains/", { method: "PATCH", body: { telephone_paiement } }),
 };
 
-/** Cours en ligne d'une classe (mêmes routes que le site). */
 export const coursApi = {
   list: (classeId) => api(`/api/classes/${classeId}/cours/`),
   create: (classeId, data) => api(`/api/classes/${classeId}/cours/`, { method: "POST", body: data }),
@@ -134,7 +132,6 @@ export const examBlancApi = {
 
 export const planningApi = { get: () => api("/api/planning/") };
 
-/** Supervision (troisième rôle) : comptes, signalements, gains des professeurs. */
 export const supervisionApi = {
   stats: () => api("/api/supervision/stats/"),
   users: (filters = {}) => api("/api/supervision/users/", { query: filters }),

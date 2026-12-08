@@ -1,5 +1,3 @@
-// Cours en ligne d'une classe : séances à heure fixe, vidéos (lecteur intégré), fiches, exercices,
-// présence, cadenas après la fin pour les absents, demande d'accès, téléchargement en ZIP.
 import { pick, types } from "@react-native-documents/picker";
 import { CalendarClock, CalendarPlus, Check, Download, FileText, Lock, PlayCircle, Radio, Send, Trash2, Upload, UserCheck, Users, Video as VideoIcon, X } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -29,9 +27,6 @@ export function CoursBadge({ c }) {
   return <Badge label="Terminé" tone="success" />;
 }
 
-/* ------------------------------------------------------------------ */
-/* Section « Cours en ligne » de la page d'une classe                   */
-/* ------------------------------------------------------------------ */
 
 export function CoursSection({ classe, owner, navigation, onNew }) {
   const { colors } = useApp();
@@ -86,9 +81,6 @@ export function CoursSection({ classe, owner, navigation, onNew }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Programmer un cours                                                  */
-/* ------------------------------------------------------------------ */
 
 const PRESETS = [
   { label: "Soir semaine 20 h – 22 h", start: 20, mins: 120, days: [0, 1, 2, 3, 4] },
@@ -207,9 +199,6 @@ export function NewCoursSheet({ classe, open, onClose, onCreated }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Page d'un cours                                                      */
-/* ------------------------------------------------------------------ */
 
 const KINDS = [
   { value: "video", label: "Vidéo" },
@@ -304,7 +293,6 @@ export function CoursScreen({ route, navigation }) {
   useEffect(() => {
     load();
   }, [load]);
-  // Début ou fin du cours pendant que l'écran est ouvert : on recharge au bon moment.
   useEffect(() => {
     if (!c) return undefined;
     const target = c.state === "a_venir" ? c.starts_at : c.state === "en_cours" ? c.ends_at : null;

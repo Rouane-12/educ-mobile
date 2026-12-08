@@ -1,4 +1,4 @@
-// Stockage local du téléphone : jetons, réglages, favoris, historique des quiz, historique EduIA hors connexion.
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const K = {
@@ -28,19 +28,19 @@ export async function setJSON(key, value) {
   try {
     await AsyncStorage.setItem(key, JSON.stringify(value));
   } catch {
-    /* stockage plein */
+    
   }
 }
 
 export const defaultSettings = {
   theme: "dark",
   fontScale: 1,
-  reminder: true, // rappel de révision quotidien
+  reminder: true, 
   reminderHour: 18,
   notifMessages: true,
   notifDuels: true,
   notifQuiz: true,
-  dataSaver: false, // économie de données
+  dataSaver: false, 
 };
 
 export const localStore = {

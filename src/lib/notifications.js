@@ -1,15 +1,3 @@
-/**
- * Système de notifications de l'application EduBénin.
- *
- * 1. Notifications « serveur » (messages, défis, nouveaux quiz des profs…) : créées par le backend.
- *    - Application fermée ou en arrière-plan : poussées par Firebase Cloud Messaging (FCM) et affichées
- *      par le système avec le design EduBénin (canal « edubenin », couleur orange, petite icône).
- *    - Application ouverte : récupérées et affichées avec Notifee.
- *    - Sans Firebase configuré : l'application interroge le serveur dès qu'elle est ouverte / revient
- *      au premier plan, puis toutes les 30 s.
- * 2. Notifications locales : rappel de révision quotidien (programmé sur le téléphone, marche hors ligne)
- *    et « ta copie est corrigée » en fin d'épreuve.
- */
 import notifee, { AndroidImportance, AndroidStyle, EventType, RepeatFrequency, TriggerType } from "@notifee/react-native";
 import { Platform } from "react-native";
 import { notifApi } from "../api/endpoints";
@@ -20,12 +8,11 @@ const REMINDER_ID = "edubenin-reminder";
 const BRAND = "#ff7a1a";
 
 let messagingModule;
-/** Firebase est facultatif : sans google-services.json, on reste sur le mode « interrogation ». */
 function messaging() {
   if (messagingModule === undefined) {
     try {
       const m = require("@react-native-firebase/messaging").default;
-      m(); // lève une erreur si Firebase n'est pas configuré
+      m(); 
       messagingModule = m;
     } catch {
       messagingModule = null;
@@ -47,7 +34,6 @@ export async function setupChannels() {
   });
 }
 
-/** Affiche une notification avec le style de l'application. */
 export async function showNotification({ title, body = "", data = {} }) {
   await setupChannels();
   await notifee.displayNotification({
@@ -70,7 +56,6 @@ export async function requestPermission() {
   return s.authorizationStatus >= 1;
 }
 
-/** Enregistre le téléphone auprès du serveur pour recevoir les push (si Firebase est configuré). */
 export async function registerPush() {
   const m = messaging();
   if (!m) return null;
@@ -95,7 +80,6 @@ export async function unregisterPush() {
   }
 }
 
-/** Push reçu pendant que l'application est ouverte : on l'affiche nous-mêmes. */
 export function onForegroundPush(handler) {
   const m = messaging();
   if (!m) return () => {};
@@ -111,17 +95,12 @@ export function onForegroundPush(handler) {
 
 export const usesPush = () => Boolean(messaging());
 
-/**
- * Récupère les nouvelles notifications du serveur ; si `display`, les affiche
- * (utile quand le push n'est pas disponible). Renvoie { unread, results }.
- */
 export async function pollServer({ display = false, prefs = {} } = {}) {
   const last = await getJSON(K.lastNotif, null);
   const res = await notifApi.list(last ?? undefined);
   const fresh = res.results ?? [];
   if (fresh.length) {
     await setJSON(K.lastNotif, Math.max(...fresh.map((n) => n.id), last ?? 0));
-    // Au tout premier lancement, on n'affiche pas tout l'historique d'un coup.
     if (display && last !== null) {
       for (const n of fresh.slice(0, 5).reverse()) {
         if (n.kind === "message" && prefs.notifMessages === false) continue;
@@ -134,7 +113,6 @@ export async function pollServer({ display = false, prefs = {} } = {}) {
   return res;
 }
 
-/** Rappel de révision chaque jour à l'heure choisie (programmé sur le téléphone). */
 export async function scheduleReminder(enabled, hour = 18) {
   await notifee.cancelTriggerNotification(REMINDER_ID).catch(() => {});
   if (!enabled) return;
@@ -154,14 +132,12 @@ export async function scheduleReminder(enabled, hour = 18) {
   );
 }
 
-/** Écoute les appuis sur les notifications (application ouverte). */
 export function onNotificationPress(handler) {
   return notifee.onForegroundEvent(({ type, detail }) => {
     if (type === EventType.PRESS) handler(detail.notification?.data ?? {});
   });
 }
 
-/** Notification qui a ouvert l'application (application fermée). */
 export async function initialNotificationData() {
   const n = await notifee.getInitialNotification();
   if (n) return n.notification?.data ?? {};
@@ -179,7 +155,6 @@ export function onPushOpened(handler) {
   return m.onNotificationOpenedApp((msg) => handler(msg?.data ?? {}));
 }
 
-/** À appeler dans index.js, hors de React (push reçu application fermée). */
 export function registerBackgroundHandlers() {
   notifee.onBackgroundEvent(async () => {});
   const m = messaging();

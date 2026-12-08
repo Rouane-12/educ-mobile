@@ -5,7 +5,6 @@ import { useApp } from "../context/AppContext";
 import { alpha, radius } from "../theme";
 import { T } from "./ui";
 
-// Claviers de symboles (même logique que le site, version compacte pour le téléphone).
 const KEYPADS = {
   maths: {
     label: "Maths",
@@ -40,10 +39,8 @@ export function detectAnswerType(q = "") {
   return "texte";
 }
 
-// « ( ) » insère les deux signes et place le curseur au milieu.
 const pairOf = (k) => (/^(« »|“ ”|\( \)|\[ \])$/.test(k) ? { text: k.replace(" ", ""), caret: 1 } : k === "a/b" ? { text: "()/()", caret: 1 } : { text: k, caret: k.length });
 
-/** Champ de réponse + clavier de symboles adapté au type de question. */
 export function AnswerInput({ value = "", onChange, format, question = "", placeholder = "Rédige ta réponse…", minHeight = 110, editable = true }) {
   const { colors, fs } = useApp();
   const detected = useMemo(() => (KEYPADS[format] ? format : detectAnswerType(question)), [format, question]);

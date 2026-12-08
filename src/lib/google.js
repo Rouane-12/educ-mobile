@@ -1,4 +1,3 @@
-// Connexion avec Google sur le téléphone (compte Google déjà présent sur l'appareil).
 import { GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes } from "@react-native-google-signin/google-signin";
 import { GOOGLE_WEB_CLIENT_ID } from "../config/env";
 
@@ -9,15 +8,10 @@ function configure() {
   configured = true;
 }
 
-/**
- * Ouvre le choix du compte Google et renvoie l'« ID token » à envoyer au backend.
- * Renvoie null si l'utilisateur annule. Lève une erreur au message clair sinon.
- */
 export async function googleIdToken() {
   configure();
   try {
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-    // Toujours proposer le choix du compte (utile si plusieurs comptes Google sur le téléphone).
     await GoogleSignin.signOut().catch(() => {});
     const res = await GoogleSignin.signIn();
     if (!isSuccessResponse(res)) return null;

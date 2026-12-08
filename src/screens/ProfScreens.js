@@ -1,4 +1,3 @@
-// Espace professeur : tableau de bord, mes quiz, création d'un quiz (brouillon proposé par EduIA).
 import { useFocusEffect } from "@react-navigation/native";
 import { ArrowRight, BookOpen, Brain, CheckCircle2, Compass, FilePlus2, FileText, GraduationCap, HandCoins, Layers, MessageCircleQuestion, Mic, Plus, School, Send, Sparkles, Trash2, Users, Video } from "lucide-react-native";
 import { useCallback, useState } from "react";

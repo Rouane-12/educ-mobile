@@ -18,7 +18,6 @@ const KIND = {
   system: { icon: Sparkles, tone: "primary", label: "EduBénin" },
 };
 
-/** Écran Notifications : tout ce que l'application t'a envoyé, lu ou non. */
 export default function NotificationsScreen({ navigation, openTarget }) {
   const { user, colors } = useApp();
   const { items, unread, refresh, markRead, clear } = useNotifications();

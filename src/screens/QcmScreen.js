@@ -15,7 +15,6 @@ const FIRST_BATCH = 10;
 const NEXT_BATCH = 15;
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
-/** Quiz Questions IA : démarre avec 10 QCM, la suite arrive pendant que l'élève répond. */
 export default function QcmScreen({ route, navigation }) {
   const { params, minutes, target, meta } = route.params;
   const [round, setRound] = useState(0);

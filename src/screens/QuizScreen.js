@@ -218,7 +218,7 @@ export default function QuizScreen({ navigation, route }) {
   );
 }
 
-/** Quiz préparés par les professeurs. */
+
 function ProfQuizzes({ navigation, defaultExam }) {
   const { colors } = useApp();
   const [examType, setExamType] = useState(defaultExam);

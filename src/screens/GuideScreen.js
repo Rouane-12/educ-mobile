@@ -1,5 +1,3 @@
-// Guide de démarrage : ce que chaque rôle peut faire dans EduBénin, avec un accès direct à chaque page.
-// S'ouvre tout seul à la première connexion (élève ou professeur), puis reste accessible (Plus → Guide).
 import {
   ArrowRight,
   BarChart3,
@@ -161,7 +159,7 @@ export default function GuideScreen({ navigation, route }) {
   return (
     <SafeAreaView edges={["bottom"]} style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
-        {/* En-tête */}
+        {}
         <LinearGradient colors={[alpha(colors.primary, 0.32), alpha(colors.secondary, 0.12), colors.background]} style={{ padding: GUTTER, paddingTop: 26, paddingBottom: 28, gap: 12, overflow: "hidden" }}>
           <Blob size={240} color={alpha(colors.primary, 0.3)} style={{ top: -90, right: -90 }} />
           <FadeIn>
@@ -185,7 +183,7 @@ export default function GuideScreen({ navigation, route }) {
         </LinearGradient>
 
         <View style={{ paddingHorizontal: GUTTER, gap: 14 }}>
-          {/* Pour bien démarrer */}
+          {}
           <FadeIn delay={260}>
             <View style={{ borderRadius: radius.xl, borderWidth: 1, borderColor: alpha(colors.primary, 0.4), backgroundColor: alpha(colors.primary, 0.07), padding: 16, gap: 12 }}>
               <T size={17} weight="800">Pour bien démarrer</T>
@@ -204,7 +202,7 @@ export default function GuideScreen({ navigation, route }) {
             </View>
           </FadeIn>
 
-          {/* Toutes les fonctionnalités */}
+          {}
           {g.sections.map((sec) => (
             <View key={sec.title} style={{ gap: 10 }}>
               <Text style={{ color: colors.mutedForeground, fontSize: 12, fontWeight: "800", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 8 }}>{sec.title}</Text>

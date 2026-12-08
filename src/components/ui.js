@@ -1,4 +1,3 @@
-// Kit d'interface EduBénin pour mobile : reprend le design du site (cartes, boutons dégradés, puces…).
 import { Eye, EyeOff, Loader2 } from "lucide-react-native";
 import { useEffect, useReducer, useRef, useState } from "react";
 import {
@@ -44,7 +43,6 @@ export const H1 = (p) => <T size={26} weight="800" {...p} />;
 export const H2 = (p) => <T size={20} weight="700" {...p} />;
 export const H3 = (p) => <T size={16} weight="700" {...p} />;
 
-/** Écran défilant avec marges identiques au site, sans débordement horizontal. */
 export function Screen({ children, scroll = true, padded = true, refreshControl, contentStyle, edges = ["bottom"], onScroll, ...rest }) {
   const { colors } = useApp();
   const kb = useKeyboardScroll(onScroll);
@@ -178,13 +176,8 @@ export function Chip({ label, active, onPress, icon: Icon, small }) {
   );
 }
 
-/** Puces qui passent à la ligne (jamais de débordement). */
 export const ChipRow = ({ children, style }) => <View style={[{ flexDirection: "row", flexWrap: "wrap", gap: 8 }, style]}>{children}</View>;
 
-/**
- * Onglets. Le texte reste TOUJOURS sur une ligne : avec 3 onglets ou plus aux libellés longs,
- * ils se rangent sur deux lignes (2 en haut, le reste en bas) au lieu de se serrer.
- */
 export function Segmented({ options, value, onChange }) {
   const { colors, fs } = useApp();
   const longest = Math.max(...options.map((o) => String(o.label).length));
@@ -228,7 +221,6 @@ export function Field({ label, children, hint }) {
   );
 }
 
-/** Champ texte. Avec `secureTextEntry`, un œil permet d'afficher / masquer le mot de passe. */
 export function Input({ icon: Icon, style, inputStyle, multiline, secureTextEntry, ...rest }) {
   const { colors, fs } = useApp();
   const [visible, setVisible] = useState(false);
@@ -323,7 +315,6 @@ export function Spinner({ size = 22 }) {
   );
 }
 
-/** En-tête de page façon site : étiquette, grand titre, sous-titre. */
 export function PageHero({ eyebrow, icon: Icon, title, subtitle, children }) {
   const { colors } = useApp();
   return (
@@ -341,7 +332,6 @@ export function PageHero({ eyebrow, icon: Icon, title, subtitle, children }) {
   );
 }
 
-/** Feuille modale (bas d'écran sur mobile). */
 export function Sheet({ open, onClose, title, children, footer }) {
   const { colors } = useApp();
   return (
@@ -361,7 +351,6 @@ export function Sheet({ open, onClose, title, children, footer }) {
   );
 }
 
-/** Petits messages éphémères (équivalent de « sonner » sur le site). */
 let toastListener = null;
 export const toast = {
   show: (message, tone = "info") => toastListener?.({ message, tone, id: Date.now() }),
@@ -418,7 +407,6 @@ export function Divider() {
   return <View style={{ height: 1, backgroundColor: colors.border }} />;
 }
 
-/** Bande aux couleurs du drapeau béninois. */
 export function FlagBar({ style }) {
   const { colors } = useApp();
   return (

@@ -47,7 +47,6 @@ export function ExamCard({ exam, onPress, index = 0 }) {
   );
 }
 
-/** Pastille d'un filtre actif (touchée = filtre retiré). */
 function ActiveFilter({ label, onClear }) {
   const { colors } = useApp();
   return (
@@ -71,7 +70,6 @@ export default function ExamsScreen({ navigation, route }) {
   const [matiere, setMatiere] = useState("");
   const [annee, setAnnee] = useState("");
   const [sheet, setSheet] = useState(false);
-  // Pages « Épreuves du BAC » / « Épreuves du BEPC » séparées (comme sur le site) : type fixe + en-tête.
   const fixed = Boolean(route.params?.fixed);
 
   useEffect(() => {
@@ -228,7 +226,7 @@ export default function ExamsScreen({ navigation, route }) {
         }
       />
 
-      {/* Panneau des filtres : les puces passent à la ligne, rien ne déborde. */}
+      {}
       <Sheet
         open={sheet}
         onClose={() => setSheet(false)}

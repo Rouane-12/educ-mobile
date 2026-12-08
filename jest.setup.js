@@ -1,8 +1,4 @@
-/* Simulations des modules natifs pour tester l'application sans téléphone ni émulateur. */
-/* eslint-env jest */
 
-// Stockage local : EXACTEMENT l'API de @react-native-async-storage v3 (pas de multiGet/multiSet),
-// pour attraper tout appel à une fonction qui n'existe plus.
 jest.mock("@react-native-async-storage/async-storage", () => {
   const store = new Map();
   const api = {
@@ -20,7 +16,6 @@ jest.mock("@react-native-async-storage/async-storage", () => {
 
 jest.mock("@notifee/react-native", () => require("@notifee/react-native/jest-mock"));
 
-// Firebase non configuré (comme sur un téléphone sans google-services.json).
 jest.mock("@react-native-firebase/messaging", () => ({
   __esModule: true,
   default: () => {
@@ -37,7 +32,6 @@ jest.mock("@react-native-clipboard/clipboard", () => ({ __esModule: true, defaul
 
 jest.mock("react-native-safe-area-context", () => require("react-native-safe-area-context/jest/mock").default);
 
-// Icônes : de simples vues (le rendu SVG n'a pas d'intérêt ici).
 jest.mock("lucide-react-native", () => {
   const React = require("react");
   const { View } = require("react-native");
@@ -52,7 +46,6 @@ jest.mock("lucide-react-native", () => {
 jest.mock("react-native-image-picker", () => ({ launchCamera: jest.fn(async () => ({ assets: [] })), launchImageLibrary: jest.fn(async () => ({ assets: [] })) }));
 jest.mock("@react-native-documents/picker", () => ({ pick: jest.fn(async () => []), types: { pdf: "application/pdf", audio: "audio/*", video: "video/*", doc: "doc", docx: "docx", ppt: "ppt", pptx: "pptx", images: "image/*" } }));
 
-// Connexion Google : l'utilisateur annule (aucun appel natif en test).
 jest.mock("@react-native-google-signin/google-signin", () => ({
   GoogleSignin: {
     configure: jest.fn(),
@@ -65,14 +58,12 @@ jest.mock("@react-native-google-signin/google-signin", () => ({
   isSuccessResponse: (r) => r?.type === "success",
 }));
 
-// Dessins vectoriels (logo Google) : rendus comme de simples vues.
 jest.mock("react-native-svg", () => {
   const { View } = require("react-native");
   const C = (p) => require("react").createElement(View, p);
   return { __esModule: true, default: C, Svg: C, Path: C, Circle: C, Rect: C, G: C, Defs: C, LinearGradient: C, Stop: C };
 });
 
-// Animations : terminées instantanément en test (sinon leurs minuteurs survivent à la fin des tests).
 {
   const { Animated } = require("react-native");
   const done = (cb) => cb && cb({ finished: true });
@@ -101,7 +92,6 @@ jest.mock("react-native-svg", () => {
   Animated.loop = () => ({ start() {}, stop() {}, reset() {} });
 }
 
-// Lecteur vidéo : une simple vue en test.
 jest.mock("react-native-video", () => {
   const { View } = require("react-native");
   const V = (p) => require("react").createElement(View, { testID: "video", ...p });

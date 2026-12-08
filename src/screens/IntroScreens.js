@@ -1,4 +1,3 @@
-// Écran logo au lancement + présentation de l'app en 5 étapes (affichée une seule fois).
 import { ArrowLeft, ArrowRight, BookOpen, Brain, Check, Crown, GraduationCap, Medal, MessageCircleQuestion, Sparkles, Swords, UsersRound } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Easing, Pressable, StatusBar, Text, useWindowDimensions, View } from "react-native";
@@ -8,9 +7,6 @@ import { Blob, FadeIn, IMAGES, LogoMark, Photo, Pulse, Wordmark } from "../compo
 import { useApp } from "../context/AppContext";
 import { alpha, radius } from "../theme";
 
-/* ------------------------------------------------------------------ */
-/* Écran logo                                                          */
-/* ------------------------------------------------------------------ */
 
 export function SplashIntro() {
   const { colors } = useApp();
@@ -88,9 +84,6 @@ export function SplashIntro() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Présentation en 5 étapes                                            */
-/* ------------------------------------------------------------------ */
 
 const SLIDES = [
   {
@@ -240,7 +233,6 @@ export function Onboarding({ onDone }) {
     Animated.spring(x, { toValue: -next * width, useNativeDriver: true, speed: 14, bounciness: 4 }).start();
   };
 
-  // Glisser du doigt vers la gauche / la droite pour changer d'étape.
   const startX = useRef(0);
   const responder = {
     onStartShouldSetResponder: () => false,
@@ -264,7 +256,7 @@ export function Onboarding({ onDone }) {
       <Blob size={300} color={alpha(c, 0.28)} style={{ top: -120, left: -110 }} />
       <Blob size={240} color={alpha(colors.secondary, 0.18)} style={{ bottom: 40, right: -120 }} dx={-18} />
 
-      {/* Haut : logo + Passer */}
+      {}
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, paddingVertical: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           <LogoMark size={34} />
@@ -277,7 +269,7 @@ export function Onboarding({ onDone }) {
         ) : null}
       </View>
 
-      {/* Étapes */}
+      {}
       <View
         style={{ flex: 1, justifyContent: "center", overflow: "hidden" }}
         onTouchStart={(e) => {
@@ -292,7 +284,7 @@ export function Onboarding({ onDone }) {
         </Animated.View>
       </View>
 
-      {/* Bas : points + Précédent / Suivant */}
+      {}
       <View style={{ paddingHorizontal: 20, paddingBottom: 18, gap: 18 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 }}>
           {SLIDES.map((s, i) => (

@@ -4,7 +4,6 @@ import { DeviceEventEmitter } from "react-native";
 import { useApp } from "../context/AppContext";
 import { Button, Row, Sheet, T } from "./ui";
 
-/** S'ouvre partout quand le quota gratuit d'EduIA est atteint (réponse 402 du serveur). */
 export function PaywallHost({ navigationRef }) {
   const { colors } = useApp();
   const [info, setInfo] = useState(null);

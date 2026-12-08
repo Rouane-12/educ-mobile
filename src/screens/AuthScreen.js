@@ -18,7 +18,6 @@ const PERKS = [
   { icon: UsersRound, label: "Classes" },
 ];
 
-/** Logo Google officiel (4 couleurs). */
 function GoogleG({ size = 20 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48">
@@ -85,7 +84,6 @@ function RoleCard({ active, icon: Icon, title, desc, onPress }) {
   );
 }
 
-/** Connexion / inscription / mot de passe oublié (même compte que sur le site). */
 export default function AuthScreen({ navigation }) {
   const { signIn, colors } = useApp();
   const [mode, setMode] = useState("signin");
@@ -211,7 +209,7 @@ export default function AuthScreen({ navigation }) {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView {...kb} contentContainerStyle={{ paddingBottom: 40 }}>
-        {/* Bandeau photo */}
+        {}
         <Photo uri={IMAGES.auth} style={{ height: 270 }}>
           <Blob size={200} color={alpha(colors.primary, 0.35)} style={{ top: -70, right: -60 }} />
           <View style={{ flex: 1, justifyContent: "flex-end", padding: GUTTER, paddingBottom: 22, gap: 12 }}>
@@ -243,7 +241,7 @@ export default function AuthScreen({ navigation }) {
           </View>
         </Photo>
 
-        {/* Formulaire */}
+        {}
         <FadeIn delay={180} from={30} style={{ marginTop: 18, paddingHorizontal: GUTTER }}>
           <View style={{ backgroundColor: colors.card, borderRadius: 26, borderWidth: 1, borderColor: colors.border, padding: 18, gap: 14, elevation: 6, shadowColor: "#000", shadowOpacity: 0.25, shadowRadius: 20 }}>
             <View style={{ gap: 4 }}>
