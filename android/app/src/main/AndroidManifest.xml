@@ -2,7 +2,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Notifications (Android 13+) et rappels de révision -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -16,7 +15,6 @@
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="true"
       android:supportsRtl="true">
-      <!-- Style des notifications push Firebase : icône et couleur EduBénin -->
       <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_notification" />
       <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/edubenin_primary" tools:replace="android:resource" />
       <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="edubenin" tools:replace="android:value" />
