@@ -1,5 +1,5 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { BookOpen, CalendarDays, ChevronRight, Clock, FilePlus2, GraduationCap, RotateCcw, School, Search, SlidersHorizontal, X } from "lucide-react-native";
+import { BookOpen, CalendarDays, ChevronRight, Clock, FilePlus2, GraduationCap, Layers, RotateCcw, School, Search, SlidersHorizontal, X } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FlatList, Pressable, RefreshControl, Text, View } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
@@ -7,7 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { examsApi } from "../api/endpoints";
 import { FadeIn, IconBadge } from "../components/brand";
 import { Badge, Button, Card, Chip, ChipRow, EmptyState, Input, Segmented, Sheet, Skeleton, T } from "../components/ui";
-import { ANNEES, BAC_SERIES, formatDuree, matieresFor } from "../config/curriculum";
+import { ANNEES, BAC_SERIES, UNIV_FILIERES, UNIV_NIVEAUX, formatDuree, matieresFor, univNiveauLabel } from "../config/curriculum";
 import { useApp } from "../context/AppContext";
 import { alpha, GUTTER, radius } from "../theme";
 
@@ -15,16 +15,19 @@ const cache = new Map();
 
 export function ExamCard({ exam, onPress, index = 0 }) {
   const { colors } = useApp();
+  const isBepc = exam.exam_type === "BEPC";
+  const isUniv = exam.exam_type === "UNIV";
   return (
     <FadeIn delay={Math.min(index * 40, 320)} from={12}>
       <Card onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 14 }}>
-        <IconBadge icon={exam.exam_type === "BEPC" ? School : GraduationCap} tone={exam.exam_type === "BEPC" ? "secondary" : "primary"} size={46} />
+        <IconBadge icon={isBepc ? School : isUniv ? Layers : GraduationCap} tone={isBepc ? "secondary" : isUniv ? "accent" : "primary"} size={46} />
         <View style={{ flex: 1, gap: 6, minWidth: 0 }}>
           <T size={15.5} weight="800" numberOfLines={2}>{exam.matiere}</T>
           {exam.titre && exam.titre !== exam.matiere ? (
             <T size={12.5} muted numberOfLines={1}>{exam.titre}</T>
           ) : null}
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+            {isUniv && exam.niveau ? <Badge label={univNiveauLabel(exam.niveau)} tone="secondary" /> : null}
             {exam.serie ? <Badge label={`Série ${exam.serie}`} tone="accent" /> : null}
             {exam.session ? <Badge label={exam.session} tone="info" /> : null}
           </View>
@@ -69,8 +72,11 @@ export default function ExamsScreen({ navigation, route }) {
   const [serie, setSerie] = useState("");
   const [matiere, setMatiere] = useState("");
   const [annee, setAnnee] = useState("");
+  const [niveau, setNiveau] = useState("");
+  const [filiere, setFiliere] = useState("");
   const [sheet, setSheet] = useState(false);
   const fixed = Boolean(route.params?.fixed);
+  const isUniv = examType === "UNIV";
 
   useEffect(() => {
     if (route.params?.examType) setExamType(route.params.examType);
@@ -90,15 +96,21 @@ export default function ExamsScreen({ navigation, route }) {
     setData(cache.get(examType) ?? null);
     setSerie("");
     setMatiere("");
+    setNiveau("");
+    setFiliere("");
     load();
   }, [examType, load]);
   useFocusEffect(
     useCallback(() => {
-      navigation.setOptions({ title: fixed ? `Épreuves du ${examType}` : `Épreuves ${examType}` });
-    }, [navigation, examType, fixed]),
+      navigation.setOptions({ title: fixed ? (isUniv ? "Épreuves universitaires" : `Épreuves du ${examType}`) : `Épreuves ${examType}` });
+    }, [navigation, examType, fixed, isUniv]),
   );
 
-  const matieres = matieresFor(examType, serie || null);
+  const matieres = useMemo(() => {
+    if (isUniv) return Array.from(new Set((data ?? []).map((e) => e.matiere))).sort();
+    return matieresFor(examType, serie || null);
+  }, [isUniv, data, examType, serie]);
+
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return (data ?? []).filter(
@@ -106,16 +118,22 @@ export default function ExamsScreen({ navigation, route }) {
         (!serie || e.serie === serie) &&
         (!matiere || e.matiere === matiere) &&
         (!annee || String(e.annee) === annee) &&
-        (!needle || `${e.titre} ${e.matiere} ${e.serie ?? ""} ${e.annee}`.toLowerCase().includes(needle)),
+        (!niveau || e.niveau === niveau) &&
+        (!filiere || e.filiere === filiere) &&
+        (!needle || `${e.titre} ${e.matiere} ${e.serie ?? ""} ${e.filiere ?? ""} ${e.annee}`.toLowerCase().includes(needle)),
     );
-  }, [data, q, serie, matiere, annee]);
-  const nbFilters = [serie, matiere, annee].filter(Boolean).length;
+  }, [data, q, serie, matiere, annee, niveau, filiere]);
+  const nbFilters = [serie, matiere, annee, niveau, filiere].filter(Boolean).length;
   const reset = () => {
     setQ("");
     setSerie("");
     setMatiere("");
     setAnnee("");
+    setNiveau("");
+    setFiliere("");
   };
+
+  const ready = !isUniv || Boolean(niveau);
 
   const header = (
     <View style={{ gap: 12, paddingBottom: 6 }}>
@@ -128,18 +146,22 @@ export default function ExamsScreen({ navigation, route }) {
             style={{ borderRadius: radius.xl, padding: 18, gap: 8, borderWidth: 1, borderColor: colors.border }}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-              <IconBadge icon={examType === "BAC" ? GraduationCap : School} size={44} />
+              <IconBadge icon={isUniv ? Layers : examType === "BAC" ? GraduationCap : School} size={44} />
               <View style={{ flex: 1 }}>
-                <T size={12} weight="800" color={colors.primary}>{examType === "BAC" ? "BACCALAURÉAT" : "BREVET D'ÉTUDES DU PREMIER CYCLE"}</T>
-                <T size={22} weight="800">{`Épreuves du ${examType}`}</T>
+                <T size={12} weight="800" color={colors.primary}>
+                  {isUniv ? "ENSEIGNEMENT SUPÉRIEUR" : examType === "BAC" ? "BACCALAURÉAT" : "BREVET D'ÉTUDES DU PREMIER CYCLE"}
+                </T>
+                <T size={22} weight="800">{isUniv ? "Épreuves universitaires" : `Épreuves du ${examType}`}</T>
               </View>
             </View>
             <T size={13.5} muted>
-              {examType === "BAC"
-                ? `Les anciennes épreuves du BAC béninois pour les ${BAC_SERIES.length} séries : générales (A1, A2, B, C, D), techniques (E, F1 à F4) et tertiaires (G1, G2, G3).`
-                : "Communication écrite, Lecture, Anglais, Mathématiques, PCT, SVT, Histoire-Géographie : toutes les épreuves du BEPC."}
+              {isUniv
+                ? "Choisis d'abord ton niveau (L1 à M2) puis ta filière. Tes 5 premières épreuves sont gratuites, ensuite 50 F par épreuve."
+                : examType === "BAC"
+                  ? `Les anciennes épreuves du BAC béninois pour les ${BAC_SERIES.length} séries : générales (A1, A2, B, C, D), techniques (E, F1 à F4) et tertiaires (G1, G2, G3).`
+                  : "Communication écrite, Lecture, Anglais, Mathématiques, PCT, SVT, Histoire-Géographie : toutes les épreuves du BEPC."}
             </T>
-            <Button title={`Ajouter une épreuve ${examType}`} icon={FilePlus2} onPress={() => navigation.navigate("Ajouter", { examType })} />
+            <Button title={isUniv ? "Ajouter une épreuve universitaire" : `Ajouter une épreuve ${examType}`} icon={FilePlus2} onPress={() => navigation.navigate("Ajouter", { examType })} />
           </LinearGradient>
         </FadeIn>
       ) : (
@@ -147,11 +169,44 @@ export default function ExamsScreen({ navigation, route }) {
           options={[
             { value: "BAC", label: "BAC", icon: GraduationCap },
             { value: "BEPC", label: "BEPC", icon: School },
+            { value: "UNIV", label: "Université", icon: Layers },
           ]}
           value={examType}
           onChange={setExamType}
         />
       )}
+
+      {isUniv ? (
+        <View style={{ gap: 8 }}>
+          <T size={13} weight="800" muted>NIVEAU</T>
+          <ChipRow>
+            {UNIV_NIVEAUX.map((n) => (
+              <Chip
+                key={n.code}
+                label={n.label}
+                active={niveau === n.code}
+                onPress={() => {
+                  setNiveau(n.code);
+                  setFiliere("");
+                  setMatiere("");
+                }}
+              />
+            ))}
+          </ChipRow>
+          {niveau ? (
+            <>
+              <T size={13} weight="800" muted>FILIÈRE</T>
+              <ChipRow>
+                <Chip label="Toutes" active={!filiere} onPress={() => setFiliere("")} />
+                {UNIV_FILIERES.map((f) => (
+                  <Chip key={f} label={f} active={filiere === f} onPress={() => setFiliere(f)} />
+                ))}
+              </ChipRow>
+            </>
+          ) : null}
+        </View>
+      ) : null}
+
       <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Input icon={Search} value={q} onChangeText={setQ} placeholder={`Rechercher (${examType})…`} returnKeyType="search" />
@@ -173,6 +228,8 @@ export default function ExamsScreen({ navigation, route }) {
 
       {nbFilters ? (
         <ChipRow>
+          {niveau ? <ActiveFilter label={univNiveauLabel(niveau)} onClear={() => { setNiveau(""); setFiliere(""); }} /> : null}
+          {filiere ? <ActiveFilter label={filiere} onClear={() => setFiliere("")} /> : null}
           {serie ? <ActiveFilter label={`Série ${serie}`} onClear={() => setSerie("")} /> : null}
           {matiere ? <ActiveFilter label={matiere} onClear={() => setMatiere("")} /> : null}
           {annee ? <ActiveFilter label={annee} onClear={() => setAnnee("")} /> : null}
@@ -181,11 +238,11 @@ export default function ExamsScreen({ navigation, route }) {
 
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
         <T size={13} muted style={{ flexShrink: 1 }}>
-          {data ? `${filtered.length} épreuve${filtered.length > 1 ? "s" : ""}` : "Chargement…"}
+          {data && ready ? `${filtered.length} épreuve${filtered.length > 1 ? "s" : ""}` : "Chargement…"}
         </T>
         <View style={{ flexDirection: "row", gap: 6 }}>
           {q || nbFilters ? <Button title="Effacer" size="sm" variant="ghost" icon={RotateCcw} onPress={reset} /> : null}
-          <Button title="Ajouter" size="sm" variant="secondary" icon={FilePlus2} onPress={() => navigation.navigate("Ajouter")} />
+          <Button title="Ajouter" size="sm" variant="secondary" icon={FilePlus2} onPress={() => navigation.navigate("Ajouter", { examType })} />
         </View>
       </View>
     </View>
@@ -194,7 +251,7 @@ export default function ExamsScreen({ navigation, route }) {
   return (
     <SafeAreaView edges={["bottom"]} style={{ flex: 1, backgroundColor: colors.background }}>
       <FlatList
-        data={data ? filtered : []}
+        data={data && ready ? filtered : []}
         keyExtractor={(e) => String(e.id)}
         contentContainerStyle={{ padding: GUTTER, gap: 10, paddingBottom: 40 }}
         ListHeaderComponent={header}
@@ -218,6 +275,10 @@ export default function ExamsScreen({ navigation, route }) {
                 <Skeleton key={i} height={96} />
               ))}
             </View>
+          ) : isUniv && !niveau ? (
+            <EmptyState icon={GraduationCap} title="Choisis d'abord ton niveau">
+              Sélectionne une année (L1 à M2) pour afficher les épreuves disponibles.
+            </EmptyState>
           ) : (
             <EmptyState icon={BookOpen} title="Aucune épreuve trouvée">
               {q || nbFilters ? "Change les filtres ou la recherche." : "La bibliothèque se remplit grâce à la communauté. Ajoute une épreuve depuis le menu Plus."}
@@ -233,7 +294,7 @@ export default function ExamsScreen({ navigation, route }) {
         title="Filtrer les épreuves"
         footer={
           <>
-            <Button title="Effacer" variant="ghost" icon={RotateCcw} onPress={() => { setSerie(""); setMatiere(""); setAnnee(""); }} />
+            <Button title="Effacer" variant="ghost" icon={RotateCcw} onPress={() => { setSerie(""); setMatiere(""); setAnnee(""); setNiveau(""); setFiliere(""); }} />
             <Button title={`Voir ${filtered.length} épreuve${filtered.length > 1 ? "s" : ""}`} onPress={() => setSheet(false)} />
           </>
         }
@@ -253,6 +314,27 @@ export default function ExamsScreen({ navigation, route }) {
                     if (matiere && !matieresFor(examType, s.code).includes(matiere)) setMatiere("");
                   }}
                 />
+              ))}
+            </ChipRow>
+          </View>
+        )}
+        {isUniv && (
+          <View style={{ gap: 8 }}>
+            <T size={13} weight="800" muted>NIVEAU</T>
+            <ChipRow>
+              {UNIV_NIVEAUX.map((n) => (
+                <Chip key={n.code} label={n.label} active={niveau === n.code} onPress={() => { setNiveau(n.code); setFiliere(""); setMatiere(""); }} />
+              ))}
+            </ChipRow>
+          </View>
+        )}
+        {isUniv && niveau && (
+          <View style={{ gap: 8 }}>
+            <T size={13} weight="800" muted>FILIÈRE</T>
+            <ChipRow>
+              <Chip label="Toutes" active={!filiere} onPress={() => setFiliere("")} />
+              {UNIV_FILIERES.map((f) => (
+                <Chip key={f} label={f} active={filiere === f} onPress={() => setFiliere(f)} />
               ))}
             </ChipRow>
           </View>

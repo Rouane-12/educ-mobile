@@ -193,3 +193,36 @@ export function groupByCategory(list) {
 export const themesFor = (examType, matiere) => MATIERES[matiere]?.[examType === "BEPC" ? "bepc" : "bac"] ?? [];
 
 export const formatDuree = (min) => (min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? String(min % 60).padStart(2, "0") : ""}` : `${min} min`);
+
+
+export const TYPE_LABELS = { BAC: "BAC", BEPC: "BEPC", UNIV: "Université" };
+
+export const UNIV_NIVEAUX = [
+  { code: "L1", label: "Licence 1" },
+  { code: "L2", label: "Licence 2" },
+  { code: "L3", label: "Licence 3" },
+  { code: "M1", label: "Master 1" },
+  { code: "M2", label: "Master 2" },
+];
+
+export const UNIV_FILIERES = [
+  "Sciences économiques et gestion",
+  "Droit",
+  "Lettres modernes",
+  "Anglais",
+  "Mathématiques",
+  "Physique-Chimie",
+  "Sciences de la vie et de la Terre",
+  "Informatique",
+  "Génie civil",
+  "Génie électrique",
+  "Médecine",
+  "Pharmacie",
+  "Sciences de l'éducation",
+  "Sociologie-Anthropologie",
+  "Histoire-Archéologie",
+  "Géographie-Aménagement du territoire",
+];
+
+export const univNiveauLabel = (code) => UNIV_NIVEAUX.find((n) => n.code === code)?.label ?? code;
+export const examTypeLabel = (type) => TYPE_LABELS[type] ?? type;

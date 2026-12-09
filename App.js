@@ -180,6 +180,7 @@ function Root() {
           <Stack.Screen name="Exams" component={ExamsScreen} options={{ title: "Épreuves" }} />
           <Stack.Screen name="Bac" component={ExamsScreen} initialParams={{ examType: "BAC", fixed: true }} options={{ title: "Épreuves du BAC" }} />
           <Stack.Screen name="Bepc" component={ExamsScreen} initialParams={{ examType: "BEPC", fixed: true }} options={{ title: "Épreuves du BEPC" }} />
+          <Stack.Screen name="Universite" component={ExamsScreen} initialParams={{ examType: "UNIV", fixed: true }} options={{ title: "Épreuves universitaires" }} />
           <Stack.Screen name="Fiches" component={FichesScreen} options={{ title: "Fiches & cartes" }} />
           <Stack.Screen name="Fiche" component={FicheScreen} options={{ title: "Fiche" }} />
           <Stack.Screen name="Questions" component={QuestionsScreen} options={{ title: "Questions aux profs" }} />

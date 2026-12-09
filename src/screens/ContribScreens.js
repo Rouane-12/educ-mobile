@@ -1,42 +1,45 @@
 import { pick, types } from "@react-native-documents/picker";
-import { AlertTriangle, BookOpen, CheckCircle2, FilePlus2, FileText, GraduationCap, Mic, Search, Trash2, Upload } from "lucide-react-native";
+import { AlertTriangle, BookOpen, CheckCircle2, FilePlus2, FileText, GraduationCap, Layers, Mic, Search, Trash2, Upload } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
 import { Alert, View } from "react-native";
 import { audioApi, examsApi } from "../api/endpoints";
 import { FadeIn, IconBadge } from "../components/brand";
 import { Badge, Button, Card, Chip, ChipRow, EmptyState, Field, Input, PageHero, Screen, Segmented, Skeleton, T, toast } from "../components/ui";
-import { ANNEES, BAC_SERIES, DIFFICULTES, matieresFor, SESSIONS } from "../config/curriculum";
+import { ANNEES, BAC_SERIES, DIFFICULTES, matieresFor, SESSIONS, UNIV_FILIERES, UNIV_NIVEAUX } from "../config/curriculum";
 import { useApp } from "../context/AppContext";
 import { alpha, radius } from "../theme";
 import { ExamCard } from "./ExamsScreen";
 
 
-const INITIAL = { exam_type: "BAC", serie: "", matiere: "", annee: "", session: "Normale", difficulte: "moyen", titre: "", duree_minutes: "", coefficient: "", fichier: null };
+const INITIAL = { exam_type: "BAC", serie: "", niveau: "", filiere: "", matiere: "", annee: "", session: "Normale", difficulte: "moyen", titre: "", duree_minutes: "", coefficient: "", fichier: null };
 
 export function AjouterScreen({ navigation, route }) {
   const { colors } = useApp();
-  const [f, setF] = useState(() => ({ ...INITIAL, exam_type: route?.params?.examType === "BEPC" ? "BEPC" : "BAC" }));
+  const asked = route?.params?.examType;
+  const [f, setF] = useState(() => ({ ...INITIAL, exam_type: ["BEPC", "UNIV"].includes(asked) ? asked : "BAC" }));
   const [existing, setExisting] = useState(null);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null);
   const set = (patch) => setF((s) => ({ ...s, ...patch }));
+  const isUniv = f.exam_type === "UNIV";
   const matieres = matieresFor(f.exam_type, f.exam_type === "BAC" ? f.serie || null : null);
 
   useEffect(() => {
     setExisting(null);
-    if (!f.matiere || !f.annee || !f.session) return undefined;
+    const univReady = !isUniv || (f.niveau && f.filiere);
+    if (!f.matiere || !f.annee || !f.session || !univReady) return undefined;
     let alive = true;
     const t = setTimeout(() => {
       examsApi
-        .list({ type: f.exam_type, serie: f.exam_type === "BAC" ? f.serie : undefined, matiere: f.matiere, annee: f.annee, session: f.session })
-        .then((rows) => alive && setExisting(rows.find((r) => (r.serie ?? "") === (f.exam_type === "BAC" ? f.serie : "")) ?? null))
+        .list({ type: f.exam_type, serie: f.exam_type === "BAC" ? f.serie : undefined, matiere: f.matiere, annee: f.annee, session: f.session, niveau: isUniv ? f.niveau : undefined, filiere: isUniv ? f.filiere : undefined })
+        .then((rows) => alive && setExisting(rows[0] ?? null))
         .catch(() => {});
     }, 300);
     return () => {
       alive = false;
       clearTimeout(t);
     };
-  }, [f.exam_type, f.serie, f.matiere, f.annee, f.session]);
+  }, [f.exam_type, f.serie, f.niveau, f.filiere, f.matiere, f.annee, f.session, isUniv]);
 
   const choosePdf = async () => {
     try {
@@ -48,7 +51,7 @@ export function AjouterScreen({ navigation, route }) {
     return undefined;
   };
 
-  const ready = (f.exam_type === "BEPC" || f.serie) && f.matiere && f.annee && f.session && f.fichier && !existing;
+  const ready = (f.exam_type === "BEPC" || (f.exam_type === "BAC" && f.serie) || (isUniv && f.niveau && f.filiere)) && f.matiere && f.annee && f.session && f.fichier && !existing;
 
   const submit = async () => {
     setSending(true);
@@ -60,6 +63,8 @@ export function AjouterScreen({ navigation, route }) {
         JSON.stringify({
           exam_type: f.exam_type,
           serie: f.exam_type === "BAC" ? f.serie : null,
+          niveau: isUniv ? f.niveau : null,
+          filiere: isUniv ? f.filiere : null,
           matiere: f.matiere,
           annee: f.annee,
           session: f.session,
@@ -105,9 +110,10 @@ export function AjouterScreen({ navigation, route }) {
           options={[
             { value: "BAC", label: "BAC", icon: GraduationCap },
             { value: "BEPC", label: "BEPC", icon: BookOpen },
+            { value: "UNIV", label: "Université", icon: Layers },
           ]}
           value={f.exam_type}
-          onChange={(v) => set({ exam_type: v, serie: "", matiere: "" })}
+          onChange={(v) => set({ exam_type: v, serie: "", niveau: "", filiere: "", matiere: "" })}
         />
         {f.exam_type === "BAC" && (
           <Field label="Série">
@@ -118,12 +124,34 @@ export function AjouterScreen({ navigation, route }) {
             </ChipRow>
           </Field>
         )}
+        {isUniv && (
+          <>
+            <Field label="Niveau">
+              <ChipRow>
+                {UNIV_NIVEAUX.map((n) => (
+                  <Chip key={n.code} label={n.label} active={f.niveau === n.code} onPress={() => set({ niveau: n.code, filiere: "" })} />
+                ))}
+              </ChipRow>
+            </Field>
+            <Field label="Filière">
+              <ChipRow>
+                {UNIV_FILIERES.map((fi) => (
+                  <Chip key={fi} label={fi} active={f.filiere === fi} onPress={() => set({ filiere: fi })} />
+                ))}
+              </ChipRow>
+            </Field>
+          </>
+        )}
         <Field label="Matière">
-          <ChipRow>
-            {matieres.map((m) => (
-              <Chip key={m} label={m} active={f.matiere === m} onPress={() => set({ matiere: m })} />
-            ))}
-          </ChipRow>
+          {isUniv ? (
+            <Input value={f.matiere} onChangeText={(v) => set({ matiere: v })} placeholder="Ex. Comptabilité générale" />
+          ) : (
+            <ChipRow>
+              {matieres.map((m) => (
+                <Chip key={m} label={m} active={f.matiere === m} onPress={() => set({ matiere: m })} />
+              ))}
+            </ChipRow>
+          )}
         </Field>
         <Field label="Année">
           <ChipRow>
@@ -170,6 +198,7 @@ export function AjouterScreen({ navigation, route }) {
             <T weight="800">Cette épreuve existe déjà</T>
             <T size={13} muted>
               {existing.exam_type} {existing.serie ? `série ${existing.serie} · ` : ""}
+              {existing.niveau ? `${existing.niveau}${existing.filiere ? ` ${existing.filiere}` : ""} · ` : ""}
               {existing.matiere} · {existing.annee} · session {existing.session}.
             </T>
             <Button title="Voir l'épreuve existante" size="sm" variant="secondary" onPress={() => navigation.navigate("ExamDetail", { id: existing.id })} />

@@ -1,6 +1,6 @@
 import Clipboard from "@react-native-clipboard/clipboard";
 import { useFocusEffect } from "@react-navigation/native";
-import { Award, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Coins, Copy, HandCoins, Lock, LogIn, LogOut, Plus, School, Share2, Star, Trash2, UserMinus, Users, XCircle } from "lucide-react-native";
+import { Award, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Coins, Copy, HandCoins, Lock, LogIn, LogOut, Phone, Plus, School, Share2, Smartphone, Star, Trash2, UserMinus, Users, XCircle } from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Linking, Pressable, Share, View } from "react-native";
 import { aiApi, classesApi, quizApi } from "../api/endpoints";
@@ -12,6 +12,7 @@ import { BAC_SERIES, MATIERES_BEPC, epreuveInfo, matieresFor } from "../config/c
 import { WEB_URL } from "../config/env";
 import { useApp } from "../context/AppContext";
 import { formatDate } from "../lib/format";
+import { NETWORKS, payPayment } from "../lib/payment";
 import { alpha, radius } from "../theme";
 import { CoursSection, NewCoursSheet } from "./CoursScreens";
 import { EpreuveCorrectionView } from "./EpreuveScreen";
@@ -22,6 +23,10 @@ export function ClassesScreen({ navigation, route }) {
   const [code, setCode] = useState(route.params?.code ?? "");
   const [joining, setJoining] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [pending, setPending] = useState(null);
+  const [phone, setPhone] = useState("");
+  const [network, setNetwork] = useState("MTN");
+  const [paying, setPaying] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -33,12 +38,32 @@ export function ClassesScreen({ navigation, route }) {
     setJoining(true);
     try {
       const c = await classesApi.join(code.trim());
+      if (c.payment) {
+        setPending(c);
+        return;
+      }
       toast.success(`Bienvenue dans ${c.nom} !`);
       navigation.navigate("Classe", { id: c.id });
     } catch (e) {
       toast.error(e.message);
     } finally {
       setJoining(false);
+    }
+  };
+
+  const payJoin = async () => {
+    setPaying(true);
+    try {
+      await payPayment(pending, { phone, network });
+      toast.success("Paiement confirmé !");
+      const id = pending.target_id;
+      setPending(null);
+      setPhone("");
+      navigation.navigate("Classe", { id });
+    } catch (e) {
+      toast.error(e.message);
+    } finally {
+      setPaying(false);
     }
   };
 
@@ -81,6 +106,32 @@ export function ClassesScreen({ navigation, route }) {
         ))
       )}
       {isProf && <CreateClasse open={creating} onClose={() => setCreating(false)} onCreated={(c) => { setCreating(false); navigation.navigate("Classe", { id: c.id }); }} />}
+
+      <Sheet
+        open={!!pending}
+        onClose={() => !paying && setPending(null)}
+        title="Rejoindre la classe"
+        footer={
+          <>
+            <Button title="Plus tard" variant="ghost" disabled={paying} onPress={() => setPending(null)} />
+            <Button title="Valider le paiement" icon={Smartphone} loading={paying} disabled={phone.replace(/\D/g, "").length < 10} onPress={payJoin} />
+          </>
+        }
+      >
+        <T muted size={13.5}>
+          L'accès à cette classe coûte <T weight="800">{Number(pending?.amount ?? 0).toLocaleString("fr-FR")} F CFA</T>. Le paiement est unique et débloque la classe sur ton compte.
+        </T>
+        <Field label="Numéro Mobile Money (10 chiffres)">
+          <Input icon={Phone} keyboardType="number-pad" value={phone} onChangeText={(v) => setPhone(v.replace(/\D/g, "").slice(0, 10))} placeholder="0166000000" />
+        </Field>
+        <Field label="Réseau">
+          <ChipRow>
+            {NETWORKS.map((n) => (
+              <Chip key={n.value} label={n.label} active={network === n.value} onPress={() => setNetwork(n.value)} />
+            ))}
+          </ChipRow>
+        </Field>
+      </Sheet>
     </Screen>
   );
 }

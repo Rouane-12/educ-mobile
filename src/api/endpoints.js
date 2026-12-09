@@ -15,6 +15,8 @@ export const examsApi = {
   list: (filters = {}) => api("/api/exams/", { query: filters }),
   get: (id) => api(`/api/exams/${id}/`),
   upload: (formData) => api("/api/exams/", { method: "POST", body: formData }),
+  access: (id) => api(`/api/exams/${id}/access/`),
+  unlock: (id) => api(`/api/exams/${id}/unlock/`, { method: "POST" }),
 };
 
 export const quizApi = {
@@ -71,6 +73,12 @@ export const notifApi = {
 export const billingApi = {
   status: () => api("/api/billing/status/"),
   checkout: (plan) => api("/api/billing/checkout/", { method: "POST", body: { plan } }),
+  confirm: (payment_id, transaction_id) => api("/api/billing/confirm/", { method: "POST", body: { payment_id, transaction_id } }),
+};
+
+export const payApi = {
+  initier: (paymentId, { phone, network }) => api(`/payer/${paymentId}/initier/`, { method: "POST", body: { phoneNumber: phone, network } }),
+  statut: (paymentId) => api(`/payer/${paymentId}/statut/`),
 };
 
 export const importApi = {
